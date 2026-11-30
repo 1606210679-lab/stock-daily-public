@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-11-30 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-11-30</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 4</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:25.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 4 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "NIO", title_cn: "蔚来周二盘前交卷，交付能换来毛利吗？", body_cn: "蔚来（NIO）安排美东12月1日开盘前公布业绩。本周的看点不只是汽车销量，而是多品牌车型的交付结构、单车售价与车辆毛利率能否同向改善；如果靠折扣冲交付，收入增长未必能缩小亏损。多头看新车型扩量后固定成本有机会被更大销量摊薄，空头担心价格竞争、研发与渠道投入继续侵蚀利润。周二公布结果后，车辆毛利与现金流会给出比单纯交付增长更直接的经营答卷。等到正式报表出来，交付、车辆毛利与现金流怎样共同证明蔚来的规模增长开始有质量？", title_en: "NIO Reports Pre-Market Tuesday — Can Deliveries Drive Gross Margins?", body_en: "NIO is scheduled to report quarterly results before the U.S. market opens on December 1. Beyond headline delivery volumes, investors will focus on whether multi-brand mix, average selling prices, and vehicle gross margins can improve in tandem — volume driven by discounting may lift revenue without narrowing losses. Bulls see fixed costs spreading over higher sales as new models scale; bears flag pricing pressure and ongoing R&D and channel spending eroding profitability. How could deliveries, vehicle margins and cash flow together show that NIO’s growth is gaining quality?" },
+  { ticker: "MRVL", title_cn: "Marvell周二盘后放榜，AI互连订单能兑现吗？", body_cn: "Marvell（MRVL）安排美东12月1日盘后发布财报，成为本周芯片链率先给出新数字的重点公司。市场想看的不是笼统的AI需求：定制芯片、光互连及数据中心网络产品的客户项目何时转成出货和收入，毛利率能否覆盖新产品爬坡的成本，才是这份财报的两端。多头看云厂网络升级与算力集群规模扩张，空头担心订单确认晚于估值预期、客户集中度令单季节奏波动。财报发布后，已确认收入与未来项目的交付时间如何一起验证增长？", title_en: "Marvell Reports After-Hours Tuesday — Can AI Interconnect Orders Materialize?", body_en: "Marvell (MRVL) is scheduled to report earnings after the U.S. market closes on December 1, making it the first major chipmaker in focus this week. Markets want specifics, not broad AI demand narratives: the key questions are when custom silicon, optical interconnect, and data center networking programs convert into shipments and recognized revenue, and whether gross margins can absorb new product ramp costs. Bulls point to cloud network upgrades and compute cluster expansion; bears worry order recognition lags valuation expectations and customer concentration creates quarter-to-quarter volatility. How could confirmed revenue and future-program delivery timelines jointly validate stronger guidance?" },
+  { ticker: "CRWD", title_cn: "CrowdStrike周二交卷，安全预算还能增吗？", body_cn: "CrowdStrike（CRWD）安排美东12月1日收市后公布业绩。企业在削减软件开支时是否仍愿意为安全平台增加席位，是这场财报的核心分歧：年度经常性收入和新签经常性收入能否继续增长，比单看当季营收更能说明客户的长期投入意愿。多头看云安全、身份保护和统一平台的交叉销售，空头担心企业预算审批变慢，让新合同转化晚于市场期待。管理层还需回答利润和自由现金流能否跟上销售扩张。如果新增经常性收入放缓，平台打包销售能否稳住客户续约？", title_en: "CrowdStrike Reports Tuesday: Is Security Spending Still Growing?", body_en: "CrowdStrike (CRWD) is scheduled to publish results after the US close on Dec. 1. Even when companies cut software spending, will they still add seats on their security platforms? Growth in annual recurring revenue and net new recurring revenue will say more about long-term customer commitments than a single quarter’s sales alone. Bulls see cross-selling across cloud security, identity protection and the unified platform. Bears fear slower budget approvals may delay new contracts beyond market expectations. Management also needs to show whether profit and free cash flow are keeping pace with sales expansion. If net new recurring revenue slows, can platform bundles hold renewal rates steady?" },
+  { ticker: "SNOW / CRM", title_cn: "Snowflake与CRM周三放榜，AI能促续约吗？", body_cn: "Snowflake（SNOW）和Salesforce（CRM）均安排美东12月2日盘后发布季报，是本周企业软件需求的两张不同答卷。Snowflake要看客户实际使用数据平台的消费量和产品收入增速，Salesforce则看现有企业客户的续约、合同转收入与利润率；两家公司都在讲AI，但产品用量和续约合同才会把新增功能转成财务数字。多头看企业将试点项目扩大到生产环境后带来长期订单，空头看预算审批和客户优化用量，使合同增长与短期收入脱节。两份财报尚未发布，两家公司需要拿出哪些可量化的用量与续约证据，才能证明AI功能真能增收？", title_en: "Snowflake and Salesforce Report Wednesday — Can AI Drive Renewals?", body_en: "Snowflake (SNOW) and Salesforce (CRM) are both scheduled to report quarterly results after the U.S. market closes on December 2, offering two distinct reads on enterprise software demand this week. For Snowflake, consumption growth and product revenue velocity are the focus; for Salesforce, the key metrics are renewal rates, contract-to-revenue conversion, and margins among existing enterprise clients — both companies discuss AI, but product usage and renewed contracts must translate those features into financial results. Bulls see pilot projects expanding into production environments driving long-term contracts; bears cite budget scrutiny and usage optimization decoupling contract growth from near-term revenue. What quantified consumption and renewal evidence would show that AI features are genuinely adding revenue?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
