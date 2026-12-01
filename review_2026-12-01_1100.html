@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-01 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-01</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 8</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:12.5%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 8 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "QQQ", title_cn: "纳指周一再涨1.10%，科技反弹能过财报关？", body_cn: "纳指100ETF（QQQ）美股周一（11月30日）正式收涨1.10%，标普500ETF（SPY）涨0.63%；感恩节后首个完整交易日，科技股仍跑赢宽基，但涨势没有上周五半日交易那样陡峭。半导体、存储和AI云股同步反弹，为市场提供了比单只龙头更宽的支撑；另一面，杠杆ETF的放大涨跌不能替代企业盈利。接下来英伟达首席执行官黄仁勋的华盛顿GTC演讲和迈威尔盘后财报，将分别检验新产品路线与订单收入，而出口管制听证仍是政策变量。多头看反弹正在扩散，空头担心行情跑在业绩前面。未来一周，你最看重哪项证据来判断QQQ的反弹有没有业绩支撑？", title_en: "The Nasdaq rose another 1.10% on Monday. Can tech's rebound pass the earnings test?", body_en: "The Nasdaq-100 ETF (QQQ) closed up 1.10% in regular US trading on Monday, November 30, versus a 0.63% rise for the S&P 500 ETF (SPY). On the first full session after Thanksgiving, technology still outperformed the broader market, though the advance was less steep than Friday's shortened session. Semiconductors, memory and AI cloud shares rose together, giving the rally wider support than a single leader; leveraged ETFs' amplified moves, however, are no substitute for corporate profits. Nvidia chief executive Jensen Huang's Washington GTC address and Marvell's after-close earnings will test product plans and revenue, while the export-control hearing remains a policy risk. Bulls see the rebound broadening; bears worry prices are running ahead of results. What evidence this week would most convincingly show that QQQ's rebound has earnings support?" },
+  { ticker: "ANT", title_cn: "Anthropic涨15.86%，IPO后怎么布局？", body_cn: "Anthropic（ANT）美股周一（11月30日）正式收涨15.86%至106.45美元，跨过100美元关口；这家11月上市的Claude开发商此前曾跌破83美元发行价，上周五重新收复，周一又加速上行。发行价、上周五收盘与今天的高价分别对应不同入场成本，不能把短线反弹当成盈利能力已获验证。多头看模型需求、云渠道与公开市场配置带来的空间；空头看算力支出、估值和新股可流通筹码变化，数个交易日的急涨也抬高回撤风险。对于已获配、想在二级市场参与、或只跟踪云合作伙伴的人，承担的不是同一种风险。这轮冲高后，什么收入和算力成本证据会让你认可ANT的新估值？", title_en: "Anthropic rises 15.86%: How should investors approach the stock after its IPO?", body_en: "Anthropic (ANT) closed up 15.86% at $106.45 in regular US trading on Monday, November 30, crossing $100. The Claude developer, which listed in November, had previously slipped below its $83 offer price, recovered it last Friday and accelerated upward on Monday. The offer price, Friday's close and today's higher price represent different entry costs; a short-term rebound does not prove profitability. Bulls see room for model demand, cloud distribution and public-market allocation. Bears point to compute spending, valuation and changing freely tradable supply, with the rapid rise over several sessions also increasing pullback risk. IPO allottees, prospective open-market buyers and investors tracking cloud partners do not bear the same risks. After this surge, what evidence on revenue and compute costs would make ANT's new valuation credible to you?" },
+  { ticker: "NVDA", title_cn: "英伟达今日登台GTC，产品能否压过政策扰动？", body_cn: "英伟达（NVDA）美股周一正式收涨1.37%，市场本周要先看美东周二黄仁勋在华盛顿GTC的主题演讲，再看周四美国参议院银行委员会关于出口管制的公开听证。前者关系新一代算力产品、客户采用与交付节奏；后者关系高端芯片销售范围及云客户的采购安排，二者不能混成一项已经兑现的利好。多头看新品路线仍可能扩大数据中心投入，空头担心政策约束和治理风波增加订单兑现的变数。周一股价小幅上涨并不能预告会议结论；GTC公布哪些客户交付细节，才足以抵消出口管制的疑虑？", title_en: "Nvidia takes the GTC stage today. Can products outweigh policy risk?", body_en: "Nvidia (NVDA) closed up 1.37% in regular US trading on Monday. Markets first face Jensen Huang's Washington GTC keynote on Tuesday US time, followed by Thursday's public US Senate Banking Committee hearing on export controls. The first concerns the next generation of computing products, customer adoption and delivery; the second affects where advanced chips can be sold and how cloud customers plan purchases. They are not one already-realized positive catalyst. Bulls see a product roadmap that could expand data-center investment; bears see policy constraints and governance turbulence as obstacles to turning orders into deliveries. Monday's modest gain cannot foretell either meeting's outcome. What customer-delivery details at GTC would be enough to offset export-control concerns?" },
+  { ticker: "MU / SNDK / SKHY", title_cn: "存储股再度齐涨，HBM与NAND谁先兑现利润？", body_cn: "美光（MU）美股周一正式收涨6.73%，闪迪（SNDK）涨5.24%，SKHY涨6.66%；三只存储股接续上周五的急弹，但周一涨幅排序已不再由闪迪遥遥领先。共同的看多逻辑是AI机架持续消耗高带宽内存与数据存储，芯片股情绪回暖也帮助修复估值；真正的财务抓手却各不相同：美光和海力士更看HBM、DRAM供给与客户交付，闪迪更看NAND和企业存储需求。空头担心云厂投入节奏变化、内存涨价压缩下游预算，以及连涨后价格先于利润兑现。把三只股票都叫作同一种“存储订单”会掩盖产品和毛利差异；接下来哪家公司的交付和毛利最可能先给出验证？", title_en: "Memory shares rally again: Which delivers profits first, HBM or NAND?", body_en: "Micron (MU) closed up 6.73% in regular US trading on Monday, SanDisk (SNDK) gained 5.24%, and SKHY rose 6.66%. The three extended Friday's sharp rebound, but SanDisk no longer led by such a wide margin. The shared bull case is that AI racks need both high-bandwidth memory and storage, with improving chip sentiment also lifting valuations. The earnings drivers differ: Micron and SK Hynix depend more directly on HBM and DRAM supply and customer deliveries, while SanDisk is more exposed to NAND and enterprise-storage demand. Bears worry about changes in cloud spending, higher memory costs squeezing downstream budgets, and prices advancing before profits do. Calling all three moves a single memory-order story obscures their product mix and margin differences. Which company's deliveries and margins are likely to provide the first convincing proof?" },
+  { ticker: "GOOG / GOOGL", title_cn: "谷歌双股大涨逾7%，机构看多还能推多远？", body_cn: "Alphabet的GOOG和GOOGL美股周一分别正式收涨7.10%和7.35%；市场报道提到摩根士丹利将其加入看多名单，AI模型、TPU与云业务的增长预期成为估值重估的抓手。这是同一家公司的两类股票，不是两家公司的双重利好；机构观点也不能等同于新增订单或已实现收入。多头看自研算力与搜索、云业务协同，空头担心资本开支上升、AI竞争和单日大涨后预期抬高。价格已经先行，后续需要在云收入与利润率上看到同向改善，才能区分估值修复与基本面上修。下一份云业务披露要出现哪些变化，才能证明这次重估站得住？", title_en: "Alphabet shares jump more than 7%. How far can the bullish call carry them?", body_en: "Alphabet's GOOG and GOOGL shares closed up 7.10% and 7.35%, respectively, in regular US trading on Monday. Market reports said Morgan Stanley added the company to a bullish list, while expectations for AI models, TPUs and cloud growth offered a case for repricing. These are two share classes of one company, not two separate corporate catalysts; an analyst opinion is not a new order or realized revenue. Bulls point to the interaction of in-house computing, search and cloud. Bears worry about rising capital expenditure, AI competition and expectations lifted by a single day's gain. With price moving first, cloud revenue and margins must improve together to distinguish valuation recovery from an upgrade in fundamentals. What would the next cloud-business disclosure need to show to validate this repricing?" },
+  { ticker: "NBIS / CRWV", title_cn: "AI云双雄反弹，纳指100换仓预期靠得住吗？", body_cn: "Nebius（NBIS）美股周一正式收涨6.56%，CoreWeave（CRWV）涨8.63%，AI云算力股一起回升。市场报道讨论纳指100年度调整可能带来的名单变化，但正式结果尚待指数方公布，不能将潜在纳入或剔除写成已发生的被动资金交易。多头看两家公司都为AI客户扩充算力，科技股反弹时高弹性更明显；空头看建置机房和GPU采购需要持续融资，合同收入与资本开支的时间差会放大财务压力。即使指数预期短期影响交易，长期仍需看客户集中度、融资成本和已签合同转成现金的速度。这轮反弹中，你认为谁的融资和现金流更经得起检验？", title_en: "AI cloud shares rebound: How solid is the Nasdaq-100 reshuffle thesis?", body_en: "Nebius (NBIS) closed up 6.56% in regular US trading on Monday and CoreWeave (CRWV) gained 8.63%, as AI compute-cloud shares recovered together. Market reports discussed possible changes in the Nasdaq-100's annual reconstitution, but the index provider has yet to announce the final list. Potential inclusion or removal is not an already-executed passive-fund trade. Bulls see both companies expanding compute capacity for AI customers, with greater sensitivity when tech rebounds. Bears note that building data centers and buying GPUs require continuing financing, while the gap between contracted revenue and capital expenditure adds financial pressure. Index expectations may influence short-term trading, but customer concentration, financing costs and the conversion of signed contracts into cash matter longer term. Whose funding and cash flow look better able to withstand scrutiny in this rebound?" },
+  { ticker: "BE", title_cn: "Bloom涨18%，SpaceX合作能落地吗？", body_cn: "Bloom Energy（BE）美股周一正式收涨18.03%，有关SpaceX可能成为数据中心供电客户的报道推动市场讨论燃料电池在AI算力基础设施中的位置。现阶段报道中的潜在客户与公司正式披露的采购合同不是一回事，订单规模、交付时间及收入确认还需要后续文件支撑。多头看数据中心电力紧张使现场供电方案更有吸引力，空头担心项目从意向到设备安装、验收和回款仍有执行周期，单日跳涨先计入了乐观预期。若后续没有明确合同条款，价格容易转向检验已有订单和利润率；什么样的客户签约和回款披露足以支撑这次重估？", title_en: "Bloom rises 18%: Will a SpaceX power partnership materialize?", body_en: "Bloom Energy (BE) closed up 18.03% in regular US trading on Monday. Reports that SpaceX could become a power customer for data centers prompted debate about fuel cells in AI infrastructure. A potential customer mentioned in reports is not the same as a company-disclosed purchase contract; order size, delivery timing and revenue recognition still require subsequent documentation. Bulls see tight data-center power supply making on-site generation more attractive. Bears see a lengthy path from interest to installation, acceptance and payment, while the one-day jump already reflects optimistic expectations. Without clear contract terms, the market may turn back to existing orders and margins. What customer-contract and cash-collection disclosures would justify this repricing?" },
+  { ticker: "MRVL", title_cn: "迈威尔今夜盘后交卷，AI互连能撑并购预期吗？", body_cn: "迈威尔（MRVL）美股周一正式收涨3.12%，公司安排美东周二（12月1日）收盘后公布财报，并于太平洋时间13时30分举行电话会；现在讨论的是前瞻，不是已出的结果。公司11月宣布拟以全股票交易收购Lumentum，把电互连、定制芯片与光学器件连成更宽的AI基础设施产品线；交易仍待股东和监管批准，计划中的协同不能算作本季已实现利润。多头要看数据中心收入、客户项目放量和业绩指引能否支撑增长；空头关注毛利、客户集中及未来整合和股权稀释风险。今晚业绩与指引中，哪项证据最能支持AI互连预期？", title_en: "Marvell reports after today's close. Can AI interconnect justify merger hopes?", body_en: "Marvell (MRVL) closed up 3.12% in regular US trading on Monday. The company is scheduled to release results after the US market closes on Tuesday, December 1, and hold a call at 13:30 Pacific Time. This is a preview, not a report on results already released. In November, Marvell announced a proposed all-stock acquisition of Lumentum, aiming to connect electrical interconnect, custom chips and optical components in a broader AI infrastructure portfolio. The transaction still needs shareholder and regulatory approval, and planned synergies are not profit already earned this quarter. Bulls want data-center revenue, customer-project ramp-up and guidance to support growth; bears focus on margins, customer concentration, integration and potential equity dilution. Which result or guidance detail tonight would most strongly support the AI interconnect thesis?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
