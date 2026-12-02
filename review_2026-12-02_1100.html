@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-02 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-02</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 8</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:12.5%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 8 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "QQQ", title_cn: "纳指再涨1.80%，AI反弹能扩散到盈利吗？", body_cn: "纳指100ETF（QQQ）美股周二（12月1日）正式收涨1.80%，标普500ETF（SPY）涨0.84%；芯片股走强，但微软（MSFT）跌2.41%，并非所有巨头同步上行。同日英伟达GTC公布与Cerebras等公司的具名技术合作，下一步还需看客户部署如何转成收入。多头看算力需求从GPU延伸到推理、互连和电力，空头担心高弹性股票先把未来利润计入股价。迈威尔和Credo的盘后业绩又带来不同的价格反应，不能回填为白天指数上涨的原因。若要判断这轮行情是否更扎实，你更看重QQQ的上涨广度，还是随后企业财报对利润的验证？", title_en: "Nasdaq rises another 1.80%: Can the AI rebound spread to earnings?", body_en: "The Nasdaq-100 ETF (QQQ) closed up 1.80% in regular US trading on Tuesday, December 1, versus a 0.84% gain for the S&P 500 ETF (SPY). Chip shares strengthened, but Microsoft (MSFT) fell 2.41%, so the giants did not all rise together. On the same day, Nvidia's GTC disclosed named technology collaborations including Cerebras; the next test is whether customer deployments become revenue. Bulls see compute demand reaching beyond GPUs into inference, connectivity and power. Bears worry high-beta shares have already priced in future profit. Marvell and Credo then reported results after the close, prompting different price reactions; those reports did not cause the earlier index gain. Between QQQ's market breadth and subsequent corporate earnings, which offers more convincing proof of durability?" },
+  { ticker: "BRK-B / BRK-A", title_cn: "巴菲特逝世，伯克希尔的配置逻辑会变吗？", body_cn: "伯克希尔B类股（BRK-B）美股周二正式收跌0.07%，A类股（BRK-A）跌0.12%；公司12月1日宣布已转任名誉董事长的沃伦·巴菲特逝世，盘后B类股末笔约567.57美元，较573.72美元正式收盘价低约1.07%。公司9月已宣布霍华德·巴菲特出任董事长，所以现在要看既有治理安排如何运转；周二日间微跌和随后公布的消息属于不同时间段。多头看保险浮存金、经营业务和既有资本配置机制仍在；空头担心缺少巴菲特后，重大收购与投资纪律的市场信任需要重新建立。对于伯克希尔持有者，是继续看经营现金流和回购纪律，还是等待新董事长的首轮资本配置决定？", title_en: "Buffett has died: Will Berkshire's capital-allocation approach change?", body_en: "Berkshire Hathaway class B shares (BRK-B) closed down 0.07% in regular US trading on Tuesday, while class A (BRK-A) fell 0.12%. On December 1, the company announced the death of Warren Buffett, who had become chairman emeritus. The last observed after-hours B-share price was about $567.57, roughly 1.07% below the $573.72 regular-session close. Berkshire had already announced in September that Howard Buffett would become chairman, so the question now is how the existing governance arrangements work. Tuesday's small daytime decline and the subsequently announced news belong to different periods. Bulls point to insurance float, operating businesses and established capital-allocation processes. Bears think trust in the discipline behind major acquisitions and investments must be rebuilt without Buffett. Between operating cash flow and repurchase discipline and the new chairman's first allocation decisions, which change matters most to you?" },
+  { ticker: "NVDA / SPCX", title_cn: "英伟达联手SpaceX，轨道算力会成新市场吗？", body_cn: "英伟达（NVDA）美股周二正式收涨2.70%，SpaceX（SPCX）跌0.30%；GTC华盛顿发布的Kyber Galaxy轨道计算参考架构，计划把Vera Rubin NVL72系统与SpaceX卫星平台共同设计。公司称平台可在轨处理卫星数据并拓展推理能力，面向太阳能供电和辐射散热等太空条件；这仍是技术路线和部署规划，不能按地面数据中心同样的成本、交付周期估算订单。多头看英伟达把GPU生态延伸到新场景，空头关注发射成本、可靠性和实际付费客户。与其只看合作名单，不如比较未来轨道部署规模与地面算力的单位经济性：你认为先验证技术可行性，还是先看到客户采购更重要？", title_en: "Nvidia teams with SpaceX: Could orbital computing become a new market?", body_en: "Nvidia (NVDA) closed up 2.70% in regular US trading on Tuesday, while SpaceX (SPCX) fell 0.30%. At GTC Washington, Nvidia announced Kyber Galaxy, an orbital-computing reference architecture designed with SpaceX to bring Vera Rubin NVL72 systems into its satellite platform. The company says it could process satellite data in orbit and expand inference capacity, with design requirements including solar power and radiative cooling. This is a technology roadmap and deployment plan; the costs and delivery schedule cannot simply be assumed to match terrestrial data centers. Bulls see Nvidia extending its GPU ecosystem to a new setting. Bears focus on launch costs, reliability and paying customers. Among technical feasibility, customer purchases and orbital unit economics, which would persuade you first?" },
+  { ticker: "CBRS", title_cn: "Cerebras涨17.29%，与英伟达合作能兑现吗？", body_cn: "Cerebras（CBRS）美股周二正式收涨17.29%，催化来自与英伟达公布的多年异构推理合作。初始方案让英伟达GB300系统处理输入提示，Cerebras CS-3负责高速生成输出，英伟达Dynamo软件调度两段任务；公司称Cerebras Cloud正在实施参考设计，客户数据中心部署也已启动。这比单纯签署意向更进一步，但公告没有给出合同金额，2027年扩展到新一代系统仍是路线图。多头看两种架构互补可降低延迟、提升每兆瓦吞吐，空头看整合复杂度与算力服务的毛利兑现。合作后股价先跳，下一步你更想看云端实际使用率、客户数据中心扩容，还是能核算的收入贡献？", title_en: "Cerebras jumps 17.29%: Can its Nvidia collaboration deliver?", body_en: "Cerebras (CBRS) closed up 17.29% in regular US trading on Tuesday after announcing a multiyear heterogeneous-inference collaboration with Nvidia. The initial design uses Nvidia GB300 systems for prompt processing, Cerebras CS-3 for fast token generation, and Nvidia Dynamo to coordinate the stages. Cerebras says its Cloud is implementing the reference design and deployments in customer data centers have begun. That goes beyond a mere statement of intent, but the release gives no contract value; expansion to next-generation systems in 2027 remains a roadmap. Bulls see complementary architectures reducing latency and raising throughput per megawatt. Bears focus on integration complexity and the margin achievable from inference services. Among cloud utilization, further customer deployment and disclosed revenue, which would be most convincing?" },
+  { ticker: "MRVL / CRDO", title_cn: "迈威尔与Credo交卷，互连业绩为何没托住盘后？", body_cn: "迈威尔（MRVL）美股周二正式收涨6.03%，Credo（CRDO）正式收跌2.83%；两家公司随后在盘后公布不同财季的互连业务成绩，盘后末笔又分别较正式收盘低约5.13%和9.74%。迈威尔营收31.55亿美元、同比增52%，高于公司原指引中值约520万美元，却低于事前市场预期约32.2亿美元；非GAAP每股收益1.11美元，与日历预期约1.11美元接近。它对下一季给出营收39亿美元、上下浮动5%的指引，并称将提交收购Lumentum的S-4文件。Credo营收5.402亿美元、同比增101.5%，非GAAP每股收益1.36美元，预计下一季营收6.45亿至6.55亿美元。多头看数据中心互连和两家公司指引继续增长，空头看预期已高、并购整合及利润兑现。面对盘后的获利了结，你更看重迈威尔的下一季增速，还是Credo的毛利与订单持续性？", title_en: "Marvell and Credo report: Why did connectivity shares fade after hours?", body_en: "Marvell (MRVL) closed up 6.03% in Tuesday's regular US session and Credo (CRDO) fell 2.83%. The companies then released results for different fiscal quarters after the close; their last observed after-hours prices were roughly 5.13% and 9.74% below their respective regular closes. Marvell reported $3.155 billion in revenue, up 52% year on year. That was about $5.2 million above its own prior guidance midpoint but below the roughly $3.22 billion pre-release market estimate. Non-GAAP EPS of $1.11 was near the approximately $1.11 estimate. It guided to $3.9 billion in next-quarter revenue, plus or minus 5%, and said it would file an S-4 for its proposed Lumentum acquisition. Credo reported $540.2 million in revenue, up 101.5%, and $1.36 in non-GAAP EPS, with next-quarter revenue guided at $645 million to $655 million. Bulls see further data-center connectivity growth in both outlooks; bears cite elevated expectations, deal integration and profit conversion. Between Marvell's next-quarter growth and Credo's margins and order durability, which would better support connectivity valuations?" },
+  { ticker: "AMD", title_cn: "AMD拿下Waymo芯片合作，自动驾驶能添新增长吗？", body_cn: "AMD美股周二正式收涨8.40%，市场报道Waymo选择其嵌入式x86处理器用于自动驾驶计算平台，双方达成多年合作，但没有披露合同金额。与GPU训练需求不同，车载计算更看长期供货、能耗、可靠性和整车部署规模；这给AMD的物理AI布局增加客户验证，却还不能按机器人出租车的全部收入直接推算芯片收入。多头看Waymo落地经验有助于扩展嵌入式业务，空头担心量产节奏、单车芯片价值与短期利润贡献仍未明朗。周二大涨之后，投资者应先看Waymo车队扩张，还是AMD后续披露的嵌入式收入和毛利？", title_en: "AMD wins a Waymo chip partnership: A new autonomous-driving growth path?", body_en: "AMD closed up 8.40% in regular US trading on Tuesday. Market reports said Waymo selected its embedded x86 processors for an autonomous-driving computing platform under a multiyear arrangement, with no contract value disclosed. Unlike GPU training, onboard computing depends on durable supply, power efficiency, reliability and the number of vehicles deployed. The selection offers customer validation for AMD's physical-AI ambitions, but Waymo's entire robotaxi revenue cannot be translated directly into chip sales. Bulls see potential to broaden the embedded business through Waymo's deployment experience. Bears say the production ramp, chip value per vehicle and near-term profit contribution remain unclear. Between Waymo fleet expansion and AMD's subsequent embedded revenue and margins, what would you follow first?" },
+  { ticker: "BE", title_cn: "Bloom连续两天大涨，电力预期还能撑多久？", body_cn: "Bloom Energy（BE）美股周二正式收涨18.09%，接续周一18.03%的涨幅；围绕SpaceX可能采用其燃料电池为数据中心供电的报道，市场继续追逐现场电力方案。两天的急涨把潜在客户的商业价值提前放进价格，但公司是否签约、设备规模、安装时间和收入确认仍要等明确披露。多头看AI数据中心并网等待时间长，现场供电可能加快算力建设；空头担心项目执行和估值已跑在实际现金流前面。与轨道算力的新构想相比，地面电力更接近部署，但不等于任何传闻都会变成订单。你会用正式客户合同、装机交付，还是经营现金流来判断这轮上涨的成色？", title_en: "Bloom surges for a second day: How long can the power thesis hold?", body_en: "Bloom Energy (BE) closed up 18.09% in regular US trading on Tuesday, following Monday's 18.03% gain. Reports that SpaceX may use Bloom fuel cells to power data centers continued to fuel interest in on-site generation. The two sharp advances have already brought the prospective customer's commercial value into the share price, while a signed contract, equipment volume, installation timeline and revenue recognition still require clear company disclosure. Bulls see on-site power shortening the wait for grid connections at AI data centers. Bears worry execution and valuation have run ahead of actual cash flow. Compared with the newer orbital-computing concept, terrestrial power is closer to deployment, but a report does not by itself become an order. Among a formal customer contract, installed capacity and operating cash flow, which would best validate the rally?" },
+  { ticker: "ANT", title_cn: "Anthropic再涨4.05%，新评级会改写布局吗？", body_cn: "Anthropic（ANT）美股周二正式收涨4.05%至110.76美元，接续周一15.86%的急涨；机构Baird开始覆盖并给出跑赢大盘评级及125美元目标价，使新股估值讨论又多了一个参照。目标价是分析师判断，不是Claude的新增合同或已披露季度利润；从83美元发行价附近反复穿越到110美元上方，持有者的成本与风险承受能力已经明显分化。多头看模型与云渠道需求，空头看算力成本、潜在可流通股份和连涨后的回撤弹性。若要参与这只上市不久的模型股，你倾向于等待财务披露、观察回调后的交易稳定性，还是先跟踪相关云伙伴？", title_en: "Anthropic adds 4.05%: Does new analyst coverage change the approach?", body_en: "Anthropic (ANT) closed up 4.05% at $110.76 in regular US trading on Tuesday after Monday's 15.86% surge. Baird initiated coverage with an Outperform rating and a $125 price target, adding another reference point to the young stock's valuation debate. A target price is an analyst's opinion, not a new Claude contract or disclosed quarterly profit. From repeated moves around its $83 offer price to above $110, holders now have markedly different costs and risk tolerance. Bulls see demand for models and cloud distribution; bears point to compute costs, potential changes in freely tradable supply and the pullback risk after consecutive gains. Among financial disclosures, steadier trading after a pullback and the related cloud partners, which signal would change your view most?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
