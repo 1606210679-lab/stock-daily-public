@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-03 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-03</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 4</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:25.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 4 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: ".IXIC", title_cn: "非农周五放榜，利率预期要变天吗？", body_cn: "纳斯达克综合指数（.IXIC）美股周三（12月2日）正式收跌0.45%，标普500指数（.SPX）跌0.04%；科技股回落之际，美国11月就业报告将在美东周五早上公布，随后是下周的美联储议息。上期非农新增16.5万人、失业率4.1%；事前市场对本次新增就业的估计约9万人，实际数据尚未发布。若招聘明显强于预期，市场可能重新衡量利率维持高位的时间；若弱于预期，利率压力或减轻，但经济增长担忧也可能压住股票。两种方向都不能简化为“非农越弱，科技股越涨”。非农落地后，你认为哪个就业细节最可能改变利率预期？", title_en: "Friday's US jobs report: Will rate expectations change?", body_en: "The Nasdaq Composite (.IXIC) closed down 0.45% in regular US trading on Wednesday, December 2, while the S&P 500 (.SPX) slipped 0.04%. As technology shares retreated, the November US employment report was due on Friday morning Eastern time, ahead of the Federal Reserve meeting the following week. The previous payroll report showed 165,000 jobs added and unemployment at 4.1%; a pre-release market estimate for this report was roughly 90,000 new jobs, but the actual figure was not yet available. Much stronger hiring could make investors reassess how long rates stay high. Weaker hiring might ease rate pressure, but concern about growth could also weigh on equities. Neither scenario means simply that weaker payrolls are always good for technology stocks. Once the jobs report arrives, which detail would most change your expectations for interest rates?" },
+  { ticker: "CRM", title_cn: "Salesforce盘后跌逾10%，业绩达标为何还不够？", body_cn: "Salesforce（CRM）美股周三正式收跌1.09%，公司随后公布财报，盘后末笔较正式收盘再跌10.70%。当季收入约116.30亿美元，高于事前市场预期约115.80亿美元；非GAAP每股收益4.14美元，也高于约3.47美元的预期，但其中约0.47美元来自战略投资收益。公司上调全年收入指引中值，下一季却仅预计收入121.4亿至122.9亿美元、同比增8%至10%，低于本季约13%的增速。多头看已签合同仍能支撑长期收入，空头担心AI产品热度和非经常性收益难以撑起下一季增长。白天的股价变化发生在业绩公布之前，盘后跌幅才对应新指引的交易反应。你认为哪些续约和实际收入证据能扭转这次盘后反应？", title_en: "Salesforce drops more than 10% after hours: Why was a beat not enough?", body_en: "Salesforce (CRM) closed down 1.09% in Wednesday's regular US session, then reported earnings; the last observed after-hours price was another 10.70% below the regular close. Quarterly revenue of about $11.63 billion exceeded the pre-release market estimate of roughly $11.58 billion. Non-GAAP earnings per share of $4.14 also topped the approximately $3.47 estimate, although about $0.47 of that figure came from strategic investment gains. Salesforce raised the midpoint of its full-year revenue guidance, but projected $12.14 billion to $12.29 billion in next-quarter revenue, or 8% to 10% year-on-year growth, below this quarter's roughly 13% pace. Bulls see signed contracts supporting longer-term revenue; bears doubt that enthusiasm for AI products and nonrecurring gains can sustain the next quarter's growth. The daytime share move came before the results, while the after-hours decline followed the new outlook. What evidence from renewals and realized revenue could reverse that after-hours reaction?" },
+  { ticker: "SNOW", title_cn: "Snowflake盘后涨7.31%，增长能盖过盈利缺口吗？", body_cn: "Snowflake（SNOW）美股周三正式收跌0.32%，盘后公布财报后，末笔较正式收盘涨7.31%。当季总收入约17.35亿美元，高于事前市场预期约16.86亿美元；调整后每股收益0.57美元，低于约0.61美元的预期。产品收入约16.8亿美元、同比增45%，公司上调全年产品收入展望至约62.32亿美元，反映客户用量扩张。多头看数据平台消费增长与企业AI需求带来持续订单，空头关注高强度计算工作负载对毛利的压力，以及营收快跑但每股盈利未达预期。与Salesforce的盘后跌势相比，市场更愿为Snowflake的用量增长买单；什么变化会让你重新评估增长和利润率的取舍？", title_en: "Snowflake rises 7.31% after hours: Does revenue offset the EPS miss?", body_en: "Snowflake (SNOW) closed down 0.32% in Wednesday's regular US session, then rose 7.31% from that close at the last observed after-hours price following its results. Total revenue of about $1.735 billion beat a pre-release market estimate near $1.686 billion, while adjusted earnings per share of $0.57 fell short of the roughly $0.61 estimate. Product revenue was about $1.68 billion, up 45% year on year, and the company raised its full-year product revenue outlook to approximately $6.232 billion as customer usage expanded. Bulls see data-platform consumption and enterprise AI demand driving continuing orders. Bears worry about margin pressure from compute-intensive workloads, and about revenue growth running ahead of per-share earnings. In contrast to Salesforce's after-hours decline, investors rewarded Snowflake's usage growth. What would make you reassess the balance between growth and margins?" },
+  { ticker: "NVDA", title_cn: "英伟达听证在即，出口管制会压住AI行情吗？", body_cn: "英伟达（NVDA）美股周三正式收跌3.00%，美国参议院银行委员会安排首席执行官黄仁勋于美东周四出席出口管制公开听证。华盛顿GTC此前披露与Cerebras的推理合作，以及和SpaceX共同设计的轨道计算平台，展示了产品向更多场景扩张；听证则会把高端芯片的销售地区和监管边界拉回视野。多头看新合作扩大客户与应用范围，空头担心出口许可和政策变化让海外订单的交付更难预测。周三的下跌发生在听证之前，委员提问和管理层回答尚不能当成既成结论。听证之后，什么政策边界会让你改变对英伟达增长空间的判断？", title_en: "Nvidia faces a hearing: Could export controls weigh on AI shares?", body_en: "Nvidia (NVDA) closed down 3.00% in regular US trading on Wednesday. The US Senate Banking Committee has scheduled CEO Jensen Huang to appear at a public hearing on export controls on Thursday Eastern time. At the earlier Washington GTC, Nvidia disclosed an inference collaboration with Cerebras and an orbital-computing platform codesigned with SpaceX, showing its products expanding into more settings. The hearing will bring the sales regions for advanced chips and the regulatory boundary back into focus. Bulls see new partnerships widening the customer base and uses; bears worry that export licences and policy changes could make overseas deliveries harder to forecast. Wednesday's decline preceded the hearing, whose questions and answers were not yet known. What policy boundary would change your assessment of Nvidia's growth potential after the hearing?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
