@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-07 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-07</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 5</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:20.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 5 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: ".IXIC", title_cn: "非农意外转负、纳指跌2%，增长警报响了吗？", body_cn: "纳斯达克综合指数（.IXIC）美股上周五正式收跌2.37%；当天公布的美国11月非农减少0.6万人，远低于事前约新增9万人的预期，9月和10月合计下修约7.8万人。不过失业率从上期4.1%降至4.0%，新增岗位和失业率来自不同调查，不能只看一个负数就断言劳动力市场全面失速。股市同日还承受AI公司增长与英伟达治理风险的重新定价，不宜将整日跌幅都算到非农头上。多头看疲弱就业或限制更激进的后续加息，空头担心企业招聘转弱也会拖累盈利。在利率与盈利的双重压力下，你会先核对哪项后续数据？", title_en: "Payrolls turn negative as Nasdaq falls: Is growth the bigger risk?", body_en: "The Nasdaq Composite (.IXIC) closed down 2.37% in regular US trading last Friday. The November US payroll report that day showed a loss of 6,000 jobs versus a pre-release expectation of about 90,000 new jobs, while September and October were revised down by a combined roughly 78,000. Yet the unemployment rate fell from 4.1% to 4.0%. Payrolls and unemployment come from different surveys, so one negative payroll figure alone does not prove a broad labor-market collapse. Stocks also repriced risks around AI-company growth and Nvidia's governance; the full day's index decline should not be attributed solely to jobs. Bulls think weak hiring may curb more aggressive future rate hikes; bears worry that softer recruiting will also weigh on earnings. Amid pressure from both rates and profits, which forthcoming data point would you watch first?" },
+  { ticker: "FOMC", title_cn: "非农转负后，本周美联储还要加25基点吗？", body_cn: "美联储议息会议（FOMC）将在美东12月8日至9日召开，眼下就业和通胀给出的政策信号并不一致。美国11月非农减少0.6万人，对比事前预期新增约9万人，9月和10月合计下修约7.8万人；但失业率从4.1%回落到4.0%，并非所有劳动力指标同步恶化。加息25或50基点是会议前可讨论的两条路径，不是已经决定的结果；上周的幅度概率也不能当成本周报价。主张继续加息的人会强调通胀黏性，主张暂缓的人会强调招聘疲弱，而50基点需要更强的通胀或政策理由。这份非农最可能先改变你对哪段加息路径的判断？", title_en: "After a negative jobs print, does the Fed still have a case for 25 basis points?", body_en: "The Federal Open Market Committee (FOMC) meets on December 8 and 9 Eastern time, with employment and inflation giving it conflicting policy signals. November payrolls fell by 6,000 against a pre-release forecast for about 90,000 new jobs, and September and October were revised down by a combined roughly 78,000. But unemployment eased from 4.1% to 4.0%, so the labor indicators are not uniformly weaker. A 25- or 50-basis-point hike remains a possible discussion path, not an announced decision; last week's probability snapshot is not this week's live pricing. Those favoring another hike point to sticky inflation; those favoring a pause point to weaker hiring. A 50-basis-point move would need a stronger inflation or policy rationale. Which part of the rate path does this jobs report change for you first?" },
+  { ticker: "NVDA", title_cn: "英伟达延报10-Q且曝内控缺陷，跌势会延续吗？", body_cn: "英伟达（NVDA）美股上周五正式收跌7.81%；当天收盘后，公司向美国证监会提交延期申报，称截至10月25日季度的10-Q还需要时间准备。文件披露财务报告内部控制存在重大缺陷，涉及高管关系披露与内部信息上报；董事会调查及部分受管制产品出口合规复核仍在进行。公司同时明确，这些缺陷没有造成过去已发布合并报表的错报，但此前对部分内部控制有效性的结论不应再依赖。多头看核心算力需求未因一份延报消失，空头担心调查结果、整改时长及潜在出口合规后果。延报披露晚于周五正式收盘，不能倒写成当日跌幅的既成原因；接下来及时补交10-Q和整改细节，哪一项更能恢复你的信心？", title_en: "Nvidia delays its 10-Q: Can a remediation plan restore confidence?", body_en: "Nvidia (NVDA) closed down 7.81% in regular US trading last Friday. After the close, it filed a late-filing notice with the SEC, saying it needed more time to prepare its 10-Q for the quarter ended October 25. The filing identified material weaknesses in internal control over financial reporting involving disclosure of executive relationships and escalation of information within the company. A board investigation and review of compliance for certain controlled-product shipments are ongoing. Nvidia also said the weaknesses did not cause a misstatement in previously issued consolidated financial statements, but certain earlier conclusions about control effectiveness should no longer be relied upon. Bulls see continuing computing demand; bears worry about the investigation, remediation and possible export-compliance consequences. The late-filing disclosure came after Friday's regular close and cannot explain that entire session retrospectively. Which would rebuild your confidence more: a timely 10-Q or clear remediation details?" },
+  { ticker: "ANT", title_cn: "OpenAI增长传闻扰动，Anthropic能证明估值吗？", body_cn: "Anthropic（ANT）美股上周五正式收涨4.10%，而同日AI交易承受一项来自竞争对手的财务质疑。《华尔街日报》援引知情人士称，OpenAI未达到第四季度内部收入目标，11月底年化收入约500亿美元，较两个月前增长不多；这并非OpenAI公布的审计财报，也不能算成ANT自身的营收。ANT上周已获纳指100纳入公告，短期有指数调整预期，但投资者最终仍须看付费客户、合同续费和盈利能力。多头认为两家产品与商业模式可以分化，空头担心市场把AI应用收入增长都预支在估值里。若同业收入增速放慢，你认为ANT需要拿出哪项可量化经营数据才能守住溢价？", title_en: "OpenAI's reported growth miss tests AI valuations: What must Anthropic show?", body_en: "Anthropic (ANT) gained 4.10% in regular US trading last Friday while a financial question about a rival weighed on the broader AI trade. The Wall Street Journal, citing people familiar with the matter, reported that OpenAI was behind its internal fourth-quarter revenue goal and had an annualized revenue run rate of about $50 billion at the end of November, little changed from roughly two months earlier. These are not audited results published by OpenAI and are not Anthropic's own revenue. ANT already received a Nasdaq-100 inclusion announcement last week, bringing expectations around index rebalancing, but investors still need evidence on paying customers, renewals and profitability. Bulls see room for the rivals' products and business models to diverge; bears fear valuations are already pricing in AI-app revenue growth. If a rival's revenue slows, which measurable operating result would justify ANT's premium?" },
+  { ticker: "HSTECH", title_cn: "恒科扩容至50只，硬科技能改写指数吗？", body_cn: "恒生科技指数（HSTECH）12月7日实施季度检讨后的成分调整，由30只扩至50只，覆盖范围延伸至更多硬科技与先进制造企业。这不是某家公司当天新增盈利，而是指数篮子和潜在资金配置范围的改变：光通信、半导体、工业自动化等公司的业务周期，与原有互联网平台的广告、电商及云业务并不相同。看多的一方认为更广的产业链提高港股科技代表性，并可能吸引跟踪指数的资金；谨慎的一方担心新增成分分散原有权重，硬件资本开支和利润兑现也需分别验证。扩容后哪些已披露的订单或利润数据，才能证明新增硬科技成分值得增配？", title_en: "Hang Seng TECH expands to 50: Can hardware change the index's character?", body_en: "The Hang Seng TECH Index (HSTECH) implements its quarterly review on December 7, expanding from 30 to 50 constituents and bringing in more hardware technology and advanced manufacturers. This does not mean any company suddenly earned more profit; it changes the index basket and the range of potential fund allocations. Optical networking, semiconductors and industrial automation have different business cycles from the advertising, e-commerce and cloud operations of existing internet platforms. Bulls think a broader industry mix makes the index more representative of Hong Kong-listed technology and may attract index-tracking capital. Bears worry that new members dilute existing weights, while hardware spending and profits still require separate evidence. After the expansion, which reported orders or margins would make the added hardware companies worth a larger allocation?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
