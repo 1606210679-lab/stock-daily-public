@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-08 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-08</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 6</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:16.7%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 6 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "QQQ", title_cn: "FOMC与CPI同日来，科技股先听谁的？", body_cn: "纳指100ETF（QQQ）美股周一正式收跌1.57%；科技股在美联储议息和11月CPI先后公布前承压。美东周三（12月9日）的利率决定及经济预测材料预计在北京时间周四凌晨03:00出炉，CPI则在周四晚21:30公布：同一北京时间日，却是先决议、后通胀报告。本次会议无法预先使用晚间才发布的CPI，但报告会影响市场如何解读点阵图和明年的利率路径。多头期待疲弱就业使后续紧缩放缓，空头担心通胀黏性让科技股估值继续受压。决议后的第一轮反应与CPI后的第二轮反应，你认为哪一次更可能改变AI股的估值预期？", title_en: "Fed decision and CPI arrive on the same day: Which moves tech first?", body_en: "The Nasdaq-100 ETF (QQQ) fell 1.57% in Monday's regular US session as technology shares came under pressure before the Federal Reserve meeting and November CPI release. The rate decision and economic projections are expected on Wednesday, December 9, corresponding to Thursday at 03:00 Beijing time. CPI follows at 21:30 Beijing time on Thursday. They fall on the same Beijing calendar day, but the decision comes first and the inflation report afterward. The Fed cannot use a CPI report released later in making this decision, although investors can use it to reassess the dot plot and next year's rate path. Bulls hope weak hiring slows subsequent tightening; bears fear sticky inflation will keep weighing on tech valuations. What CPI surprise could overturn the market's first reaction to the Fed decision?" },
+  { ticker: "TSLA", title_cn: "TSLA合并谈判终止，SpaceX溢价还站得住吗？", body_cn: "特斯拉（TSLA）美股周一正式收跌10.36%；公司当日向美国证监会提交文件，宣布与SpaceX终止潜在业务合并谈判。双方特别委员会曾协商交易条件，但在估值等问题上未达成一致；特斯拉的特别委员会随之解散，所聘顾问也结束服务。SpaceX（SPCX）同日正式收跌2.89%，与特斯拉的跌幅并不相同。多头仍可关注机器人、自动驾驶和两家公司各自现有业务，空头担心此前为潜在合并支付的估值溢价消退。文件终止的是这轮合并讨论，并未宣布两家公司其他业务合作全部结束。接下来若没有新的正式交易条款，你还愿意为TSLA的SpaceX关联预期付多少溢价？", title_en: "Tesla ends SpaceX merger talks: How much of the premium survives?", body_en: "Tesla (TSLA) closed down 10.36% in regular US trading Monday. In a filing with the SEC that day, it said discussions with SpaceX about a potential business combination had ended. Special committees of the two companies had negotiated but could not agree on terms, including valuation; Tesla's special committee was dissolved and its advisers' engagements ended. SpaceX (SPCX) closed down 2.89% on the same day, a smaller decline. Bulls can still focus on robotics, autonomous driving and each company's existing business. Bears fear that the valuation premium attached to a potential merger is fading. The filing ends this round of merger talks; it does not announce the termination of every other commercial relationship. In the absence of new formal deal terms, what evidence would justify any SpaceX-related premium in TSLA?" },
+  { ticker: "NVDA", title_cn: "英伟达再跌，延报后的信任缺口怎么补？", body_cn: "英伟达（NVDA）美股周一正式收跌5.72%，市场继续消化上周五收盘后披露的季度10-Q延报与财务报告内控重大缺陷。公司表示，缺陷没有造成此前已发布合并报表错报，但部分旧有内控有效性结论不再可靠；董事会调查与受管制产品出货复核仍在进行。截至周二上午，季度10-Q仍待补交。多头认为算力需求与已有客户项目仍在，空头担心调查时间、整改措施和潜在出口合规后果。昨天的股价下跌是在市场已有机会消化上周五文件之后出现；补交报告、说明整改进度与厘清调查结果，哪一步最能修复投资者信任？", title_en: "Nvidia falls again: What would repair confidence after the late 10-Q?", body_en: "Nvidia (NVDA) closed down 5.72% in Monday's regular US session as investors continued to digest the late 10-Q notice and material weaknesses in internal control over financial reporting disclosed after Friday's close. The company said the weaknesses did not misstate its previously published consolidated results, but certain earlier conclusions about the effectiveness of controls should no longer be relied upon. Its board investigation and review of controlled-product shipments are ongoing. As of Tuesday morning Beijing time, the quarterly 10-Q had not been filed. Bulls point to continuing computing demand and existing customer projects; bears worry about the investigation, the time needed to remediate controls and possible export-compliance consequences. Monday was the first full trading day after the filing. What would a credible remediation timetable need to disclose to rebuild trust?" },
+  { ticker: "SNDK", title_cn: "闪迪跌逾11%，NAND涨价逻辑松动了吗？", body_cn: "闪迪（SNDK）美股周一正式收跌11.35%，存储股在券商对后续定价周期转谨慎之际普遍走低；美光（MU）跌6.73%，SK海力士（SKHY）跌5.78%。闪迪的业务重心是NAND闪存，美光与海力士则更多受DRAM和HBM供需影响，三只股票不能用同一种报价变化解释。多头认为大型企业客户的合同价与短期现货价不同，仍要看数据中心采购和长期供给；空头担心终端需求受高价挤压、现货疲弱逐渐传到新合同。上周还在交易供应紧张，本周股价已开始要求收入和毛利兑现；你会用哪项合同或毛利数据判断闪迪是错杀还是周期转弱？", title_en: "Sandisk drops 11%: Is NAND pricing finally cracking?", body_en: "Sandisk (SNDK) fell 11.35% in Monday's regular US session as memory shares declined amid greater caution among analysts about the next pricing cycle. Micron (MU) fell 6.73% and SK hynix (SKHY) 5.78%. Sandisk centers on NAND flash, while Micron and SK hynix have greater exposure to DRAM and HBM supply and demand; a single quoted price cannot explain all three stocks. Bulls say contracts with large enterprise customers do not necessarily follow short-term spot prices and still look to data-center purchases and long-term supply. Bears fear high prices will sap end demand and weak spot prices will gradually reach new contracts. Investors were trading tight supply last week; this week's shares demand evidence in revenue and margins. What change in enterprise contract pricing would persuade you that Sandisk's decline is an overreaction rather than a weakening cycle?" },
+  { ticker: "AVGO", title_cn: "博通周四凌晨交卷，AI订单能撑住芯片股吗？", body_cn: "博通（AVGO）将于美东周三收市后公布2026财年第四季度及全年业绩，北京时间周四06:00举行电话会，恰逢芯片股承受估值与需求的双重质疑。与本周初泛谈AI互连订单不同，这份财报需要把定制加速器、数据中心网络的实际交付收入与下一财年展望放在一起看；单有未来项目规划，仍不足以说明何时形成利润。多头看云厂继续建设算力集群，空头担心客户集中、项目交付和毛利率不及高预期。管理层对AI增长的展望与已确认收入之间还隔着交付和验收，周三财报才能让投资者检验这段距离。等公司给出结果，你最想先验证AI收入、毛利率，还是下一季指引？", title_en: "Broadcom reports early Thursday in Beijing: Can AI deliveries steady chip shares?", body_en: "Broadcom (AVGO) is due to report fourth-quarter and full-year 2026 financial results after Wednesday's US close, with its earnings call scheduled for Thursday at 06:00 Beijing time. The report arrives as chip shares face questions about valuations and demand. Compared with the broad AI-interconnect preview earlier this week, the immediate test is to match delivered revenue from custom accelerators and data-center networking with management's outlook for the next financial year. A future project plan alone says little about when profits will arrive. Bulls see cloud companies continuing to build compute clusters; bears worry about concentrated customers, project delivery and margins falling short of elevated expectations. Management's AI-growth outlook still needs delivery and acceptance before becoming recognized revenue; Wednesday's report will help investors measure that gap. What level of delivered AI revenue would make management's guidance credible?" },
+  { ticker: "ANT", title_cn: "Anthropic跌8%，AI安全路线会拖慢增长吗？", body_cn: "Anthropic（ANT）美股周一正式收跌8.19%，前期涨幅回吐之际，投资者也在讨论首席执行官达里奥·阿莫迪关于AI研发速度和全球安全协调的表态。他认为仅由美国企业单方面停研难以执行，讨论放缓需要全球可核验的安排；这不是公司宣布停止产品开发或下调收入目标。多头看安全与模型能力并重有助于赢得长期企业客户，空头担心竞争、算力成本和上市后估值较高，使短期增长证明更难。上周的纳指100纳入公告仍将按计划生效，但它不能代替客户续约和收入披露。面对一轮急跌，你更关注客户增长的实证，还是股东解禁后的供给压力？", title_en: "Anthropic drops 8%: Will its safety stance slow commercial growth?", body_en: "Anthropic (ANT) closed down 8.19% in Monday's regular US session. As an earlier rally reversed, investors discussed CEO Dario Amodei's comments on the pace of AI research and global safety coordination. In his view, a unilateral halt by US firms would be hard to implement; slowing research would require a globally verifiable arrangement. This did not announce a halt to Anthropic's product development, nor did it lower a revenue target. Bulls argue that safety alongside model capability can attract long-term enterprise customers. Bears fear competition, compute costs and a high post-IPO valuation make near-term growth harder to prove. Last week's Nasdaq-100 inclusion announcement remains on schedule, but cannot replace evidence on customer renewals and revenue. After the selloff, which operating metric would best show whether safety and growth can advance together?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
