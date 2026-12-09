@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-09 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-09</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 4</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:25.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 4 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "QQQ", title_cn: "议息前纳指反弹，科技股真敢押鸽派吗？", body_cn: "纳指100ETF（QQQ）美股周二正式收涨0.86%，美联储将在美东周三公布利率决议和经济预测，11月CPI则在决议之后公布。上周非农意外转负，为放慢后续加息提供理由；但科技股并未齐涨，微软走强，英伟达及部分芯片股仍弱。看多的人押注联储不会在疲弱就业下持续猛加息，科技估值有望喘息；谨慎的人担心点阵图继续偏鹰，接下来的通胀报告又让反弹受考验。周二的反弹只是会前价格，并不是联储已发出宽松信号。议息结果还没出，你信这次科技股反弹吗？", title_en: "Nasdaq rebounds before the Fed: Are tech shares betting too hard on a dovish turn?", body_en: "The Nasdaq-100 ETF (QQQ) rose 0.86% in Tuesday's regular US session. The Federal Reserve will release its rate decision and economic projections on Wednesday Eastern time; November CPI is due afterward. Last week's unexpectedly negative payrolls give policymakers a reason to slow subsequent hikes, but tech shares did not rise together: Microsoft gained while Nvidia and some chip stocks remained weak. Bulls are betting that the Fed will not keep raising rates aggressively in a softer jobs market, offering tech valuations some relief. Bears fear a hawkish dot plot and an inflation report that challenges the rebound. Tuesday's gain preceded the decision; it was not a response to an easing signal already delivered by the Fed. Could sticky CPI undo this tech rebound even if the Fed softens its tone?" },
+  { ticker: "SPCX", title_cn: "SpaceX反弹5%，不与特斯拉合并反而更好？", body_cn: "SpaceX（SPCX）美股周二正式收涨5.40%，特斯拉（TSLA）却跌0.93%，两家公司在终止潜在合并谈判后的第二个交易日出现分化。特斯拉此前向美国证监会披露，双方特别委员会在估值等条款上没有谈拢，结束这轮谈判。看多SpaceX的人认为独立估值更容易围绕发射、卫星网络和自身项目展开；看空的人担心此前的合并想象消退后，市场仍要面对项目投入和盈利兑现。特斯拉的机器人与自动驾驶也得按自己的进展定价。谈判告吹后，你还看好SpaceX独立发展吗？", title_en: "SpaceX rebounds 5%: Is staying separate from Tesla the better trade?", body_en: "SpaceX (SPCX) gained 5.40% in Tuesday's regular US session while Tesla (TSLA) fell 0.93%. The shares diverged on the second trading day after the companies ended talks about a potential merger. Tesla had disclosed to the SEC that special committees could not agree on terms including valuation, bringing that round of discussions to a close. SpaceX bulls see a standalone valuation tied to launches, satellite networks and its own projects. Bears worry that, with merger speculation fading, substantial project spending and future profits still need to be justified. Tesla's robotics and autonomous driving also must stand on their own progress. After the talks collapsed, would you still back SpaceX as a standalone company?" },
+  { ticker: "MSFT / NVDA", title_cn: "微软涨近4%、英伟达续跌，AI资金换边了吗？", body_cn: "微软（MSFT）美股周二正式收涨3.99%，英伟达（NVDA）跌0.77%，同是AI核心标的，股价却没有一起反弹。英伟达披露财务报告内控重大缺陷并推迟提交季度10-Q后，投资者还在等待补交文件和调查进展；微软这边，企业软件与云服务的经常性收入给AI投入提供另一种观察角度。看多的人认为芯片短期承压不等于算力需求消失，微软也仍需要芯片建设服务；谨慎的人担心云厂资本开支和AI收入兑现之间的时间差，两端都可能被重新估值。周二两只股票走势相反，下一场较量要看微软的业务收入与英伟达补交报告后的市场反应。这轮分化后，你更看好哪只AI股率先反弹？", title_en: "Microsoft rises nearly 4% while Nvidia slips: Is the AI trade changing sides?", body_en: "Microsoft (MSFT) gained 3.99% in Tuesday's regular US session while Nvidia (NVDA) fell 0.77%. These two central AI names did not rebound together. After Nvidia disclosed material weaknesses in financial-reporting controls and delayed its quarterly 10-Q, investors are still waiting for the filing and investigation updates. Microsoft's recurring enterprise software and cloud revenue offers a different lens on its AI spending. Bulls argue that short-term pressure on chip shares does not erase compute demand, and Microsoft still needs chips to build its services. Bears worry about the lag between cloud companies' capital spending and realized AI revenue, leaving both sides open to repricing. Their opposite moves now put Microsoft's software revenue and Nvidia's reaction to its eventual filing in focus. Which AI name do you expect to rebound first?" },
+  { ticker: "NBIS", title_cn: "Nebius联手Cloudflare，能抢到企业AI客户吗？", body_cn: "Nebius（NBIS）美股周二正式收跌1.25%，同日Cloudflare宣布与其合作，为企业在AI云中部署应用提供安全和流量服务。双方把算力与网络防护接到同一使用场景，吸引力在于企业不必分开搭建整套基础设施；但合作公告没有给出新增客户订单、合同金额或Nebius的收入贡献。看多的人期待更顺畅的部署扩大企业客户池，看空的人担心AI云机房建设和获客仍需要持续投入，合作从产品到回款还有距离。股价当天并未因消息上涨。这次合作真能帮Nebius抢到企业客户吗？", title_en: "Nebius partners with Cloudflare: Can it win enterprise AI customers?", body_en: "Nebius (NBIS) fell 1.25% in Tuesday's regular US session. Cloudflare announced a partnership with it that day to provide security and traffic services for enterprises deploying applications in its AI cloud. The combination links compute capacity and network protection in one use case, potentially reducing the need for customers to assemble the infrastructure separately. The announcement did not quantify new customer orders, contract value or revenue for Nebius. Bulls expect simpler deployment to broaden the enterprise customer pool; bears worry that building AI cloud capacity and acquiring customers still take capital, and that a product partnership is some distance from cash collection. The shares did not rise on the news. Would you expect enterprise customers to follow this partnership?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
