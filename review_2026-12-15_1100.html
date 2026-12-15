@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-15 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-15</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 6</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:16.7%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 6 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "MU / SNDK", title_cn: "美光周五交卷，存储股回调是警报吗？", body_cn: "美光（MU）美东周一正式收跌2.26%，闪迪（SNDK）却涨0.71%，两只存储股在财报前走出不同方向。美光定于美东周四盘后公布2027财年第一季业绩，北京时间周五清晨见结果。公司上季给出的本季营收指引为600亿至630亿美元，非GAAP毛利率约86.25%、每股收益中值38.15美元；事前市场营收预期约638.5亿美元，已高于公司此前区间上沿。多头相信高带宽内存和服务器DRAM需求能继续抬升收入，空头担心高预期遇上产品价格或毛利率波动。闪迪更侧重NAND，不能替美光交卷。若美光只达到此前指引上限，这波存储行情还撑得住吗？", title_en: "Micron's guidance ceiling meets a higher bar. Can it clear it?", body_en: "Micron (MU) fell 2.26% in Monday's regular US session, while SanDisk (SNDK) rose 0.71%. The two memory shares diverged ahead of results. Micron is scheduled to report its first quarter of financial year 2027 after Thursday's US close, with results due Friday morning in Beijing. Its earlier revenue guidance for the quarter was $60 billion to $63 billion, with a non-GAAP gross margin of about 86.25% and an earnings-per-share midpoint of $38.15. The pre-report market revenue estimate is about $63.85 billion, above the top of that range. Bulls expect high-bandwidth memory and server DRAM demand to keep revenue growing; bears worry that elevated expectations will be sensitive to product pricing or margins. SanDisk is more exposed to NAND and cannot stand in for Micron's results. Would Monday's weaker Micron session make you wait until the report?" },
+  { ticker: "ANT", title_cn: "Anthropic今夜迎解禁，纳指买盘接得住吗？", body_cn: "Anthropic（ANT）美东周一正式收涨1.29%，美东周二将进入招股书列出的下一轮股份可售窗口。公司最终招股书写明，这一轮最多约1.74亿股A类普通股符合出售条件；另外还有N类股份的锁定安排，但不能把不同股类直接算作同日上市流通的A类股份。纳指100纳入定于12月21日生效，潜在指数资金需求在可售窗口之后。多头期待指数调仓带来承接，空头担心先到的供给压住短线涨势；最终有多少股东选择卖出，仍取决于实际交易。窗口今夜开启前，你觉得ANT的买盘能消化新增供给吗？", title_en: "ANT's first sellable tranche is due. Will holders cash out?", body_en: "Anthropic (ANT) rose 1.29% in Monday's regular US session. On Tuesday Eastern time, it enters the next window for shares to become eligible for sale under its IPO prospectus. The final prospectus says up to approximately 174 million Class A shares qualify in this round. Class N shares have separate lock-up arrangements and should not simply be counted as Class A shares trading on the same day. Nasdaq-100 inclusion takes effect on December 21, so potential index-related demand comes after the eligibility window. Bulls hope index rebalancing brings buyers; bears worry earlier supply could cap the near-term rally. How many holders actually sell will depend on trading decisions. Would you wait for the first unlock session before considering ANT?" },
+  { ticker: "TSLA / AMD", title_cn: "GPT-6.3 Astra秀三维理解，物理AI能火吗？", body_cn: "特斯拉（TSLA）美东周一正式收涨3.84%，AMD却跌2.80%；OpenAI官方介绍的GPT-6.3 Astra，为两家公司所处的物理AI链条提供了新的讨论点。模型能把合成网球视频里的击球声音和画面结合，重建球的三维轨迹；OpenAI还展示了机械、电路设计和仿真优化能力，并引述AMD工程师对早期试用的评价。工程研发工具有望先用上这类能力，而特斯拉机器人要从视频理解走到真实环境操作，还需要硬件、控制和安全验证；英伟达（NVDA）周一跌3.07%，算力供应商的受益也要看实际部署规模。模型演示会让你更看好特斯拉的机器人进展吗？", title_en: "Astra maps a tennis ball in 3D. How far is that from a robot?", body_en: "Tesla (TSLA) rose 3.84% in Monday's regular US session while AMD fell 2.80%. OpenAI's official introduction of GPT-6.3 Astra adds a new point of discussion for the physical-AI businesses around both companies. In a demonstration, the model combined racket-hit sounds with footage from a synthetic tennis video to reconstruct the ball's path in three dimensions. OpenAI also describes capabilities in mechanical and circuit-board design and simulation, and quotes an AMD engineer on early testing. Engineering workflows could adopt such tools sooner, while moving from video understanding to Tesla robots operating in the real world still requires hardware, control systems and safety validation. Nvidia (NVDA) fell 3.07% on Monday; a compute supplier's potential benefit also depends on the scale of real deployment. Could engineering teams put this to work sooner than robotic hardware?" },
+  { ticker: "ORCL", title_cn: "甲骨文云收入增80%，负现金流能扛吗？", body_cn: "甲骨文（ORCL）美东周一正式收涨1.46%，随后在盘后公布2027财年第二季结果。总营收约221亿美元、非GAAP每股收益2.04美元，均高于事前市场预期的约217.4亿美元和1.93美元；云业务收入同比增80%，其中云基础设施收入达100亿美元、同比增146%。但数据中心提前交付也带来更早的资本支出，本季自由现金流为负244亿美元。公司称已完成200亿美元股债融资，并认为截至2030财年的建设资金已落实，旧债再融资除外；多头看云合同与已交付收入扩大，空头担心巨额现金消耗及后续融资成本。盘后结果尚未计入周一正式盘涨幅。AI云收入涨得快，甲骨文的现金消耗值得现在担心吗？", title_en: "Oracle beats on cloud growth. Can financing keep pace with construction?", body_en: "Oracle (ORCL) rose 1.46% in Monday's regular US session and then released its second-quarter financial year 2027 results after the close. Revenue of about $22.1 billion and non-GAAP EPS of $2.04 exceeded pre-report market estimates of about $21.74 billion and $1.93. Total cloud revenue grew 80%, while cloud infrastructure revenue reached $10 billion, up 146% from a year earlier. Yet earlier delivery of data-center capacity also pulled spending forward: quarterly free cash flow was negative $24.4 billion. Oracle says it completed a $20 billion combined equity and debt raise and considers its investment cycle funded through financial year 2030, excluding refinancing of existing debt. Bulls see more signed cloud contracts becoming delivered revenue; bears focus on cash consumption and future financing costs. The after-hours result was not part of Monday's regular-session gain. Would you wait for another cash-flow report before considering Oracle?" },
+  { ticker: ".IXIC", title_cn: "加息后纳指跌逾1%，科技股还扛得住吗？", body_cn: "纳斯达克综合指数（.IXIC）美东周一正式收跌1.18%，纳指100ETF（QQQ）跌1.37%，科技股在上周利率决议落地后再度承压。美联储12月9日将利率目标区间上调25个基点至4%—4.25%，称经济活动仍强、通胀仍高。周一英伟达（NVDA）跌3.07%、Meta（META）跌4.03%，特斯拉（TSLA）却涨3.84%，资金并未一致撤离科技板块。多头看好企业增长抵消较高利率，空头担心资金成本和AI投资回报的争议继续压住估值。接下来甲骨文已出的业绩和美光周四盘后财报将检验这条链。此次回调会让你重新评估科技股的风险吗？", title_en: "Nvidia fell while Tesla rose. Is the post-hike tech trade splitting?", body_en: "The Nasdaq Composite (.IXIC) fell 1.18% in Monday's regular US session, and the Nasdaq-100 ETF (QQQ) lost 1.37%. Tech came under pressure again after last week's rate decision. On December 9 the Federal Reserve raised its target range by 25 basis points to 4% to 4.25%, saying economic activity remained strong and inflation elevated. On Monday Nvidia (NVDA) fell 3.07% and Meta (META) lost 4.03%, but Tesla (TSLA) gained 3.84%: investors did not leave tech uniformly. Bulls think company growth can offset higher rates; bears fear funding costs and questions about AI investment returns will keep weighing on valuations. Oracle's newly released results and Micron's report after Thursday's US close will test the chain further. Would you favor chip leaders or a broader index after the hike?" },
+  { ticker: "META", title_cn: "英国要求开放WhatsApp，Meta的AI入口失守？", body_cn: "Meta（META）美东周一正式收跌4.03%；英国竞争与市场管理局同日宣布临时措施，要求Meta在调查期间让第三方AI代理按调查开始前的条件继续通过WhatsApp服务用户。监管机构关注Meta自有的Muse代理在平台上获得突出入口，而竞争对手可能被排除。多头认为更多代理可带来WhatsApp使用量、Meta仍掌握平台分发；空头担心独占AI入口的商业空间被压缩，后续规则也可能进一步变化。临时措施并不等于已经裁定违法，但Meta如何在开放渠道与自有代理变现之间取舍已成为现实问题。你认为WhatsApp还能成为Meta的独家AI入口吗？", title_en: "The UK keeps WhatsApp open to rival AI agents. What happens to Muse?", body_en: "Meta (META) fell 4.03% in Monday's regular US session. The UK's Competition and Markets Authority announced interim measures on the same day requiring Meta, while an investigation continues, to let third-party AI agents serve WhatsApp users on the terms in place before the investigation began. The regulator is concerned about prominent access for Meta's own Muse agent while rivals could be excluded. Bulls argue that more agents could raise WhatsApp usage and Meta still controls distribution; bears fear a narrower commercial opportunity from an exclusive AI entry point and that future rules may change further. Interim measures are not a finding that the company broke competition law, but the trade-off between an open channel and monetizing its own agent is already real. Can outside agents lift WhatsApp usage enough to offset lost exclusivity?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
