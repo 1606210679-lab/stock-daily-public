@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-16 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-16</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 5</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:20.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 5 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "NVDA", title_cn: "英伟达失守120美元，延长账期改变逻辑？", body_cn: "英伟达（NVDA）美东周二正式收跌3.56%，收于120美元下方，刷新今年收盘低位。此时客户付款条件也受到质疑：金融时报报道，亚马逊采购AI芯片可获最长364天付款期，Meta约90天；英伟达最新10-Q未点名两家公司，但写明部分投资级大客户可获90天至一年的账期，通常交付后不久就应付款。截至10月25日，净应收账款约810亿美元，年初约385亿美元；公司说较长账期带来的应收上升，抵消了部分经营现金流增长。多头看大客户仍在持续采购且前九个月经营现金流仍增长，空头担心销售转现金越来越慢。股价新低叠加账期拉长，你觉得英伟达的投资逻辑变了吗？", title_en: "Nvidia's payment terms lengthen as shares hit a low. Has the thesis changed?", body_en: "Nvidia (NVDA) fell 3.56% in Tuesday's regular US session, closing below $120 at its lowest closing level this year. Customer payment terms are now in focus as well. The Financial Times reported that Amazon can take up to 364 days to pay for AI chips and Meta about 90 days. Nvidia's latest 10-Q does not name those customers, but says certain investment-grade buyers have been offered terms of 90 days to one year, whereas payment is generally due shortly after delivery. Net accounts receivable stood near $81 billion on October 25, versus about $38.5 billion at the start of the financial year. Nvidia says the rise in receivables from longer terms partly offset growth in operating cash flow. Bulls point to ongoing large-customer orders and operating cash flow that still grew over the first nine months; bears worry that converting sales into cash is taking longer. Does the combination of a new share-price low and longer terms change your investment thesis on Nvidia?" },
+  { ticker: "MU / SNDK", title_cn: "美光周五财报大考，闪迪先跌逾4%，信心能回来吗？", body_cn: "美光（MU）美东周二正式收涨0.49%，闪迪（SNDK）却跌4.58%，存储股在美光放榜前出现分化。美光安排美东周四盘后公布2027财年第一季业绩，北京时间周五清晨见结果。FactSet将美光列为2026年标普500预期盈利增长贡献最大的公司，但这仍是事前判断。美光先前给出的本季营收指引为600亿至630亿美元、非GAAP毛利率约86.25%、每股收益37.15至39.15美元；事前市场营收预期约638.5亿美元，比公司指引上沿还高。多头期待高带宽内存和服务器DRAM需求把数字推得更高，空头担心高门槛下稍逊预期就会引发获利了结；闪迪主要受NAND市场影响，不能用它的跌幅替美光提前判卷。周五财报能把闪迪的下跌拉回来、重燃存储股信心吗？", title_en: "SanDisk drops ahead of Micron's report. Can Friday restore confidence?", body_en: "Micron (MU) gained 0.49% in Tuesday's regular US session, but SanDisk (SNDK) fell 4.58%, splitting memory stocks before Micron reports. The company is scheduled to release first-quarter financial year 2027 results after Thursday's US close, or Friday morning in Beijing. FactSet ranks Micron as the largest expected company contributor to S&P 500 earnings growth in calendar 2026, but that remains a pre-report estimate. Micron's earlier guidance for this quarter called for $60 billion to $63 billion in revenue, a non-GAAP gross margin of about 86.25%, and earnings per share of $37.15 to $39.15. The pre-report market revenue estimate of about $63.85 billion is already above management's range. Bulls expect demand for high-bandwidth memory and server DRAM to lift results; bears fear a small miss could prompt profit-taking. SanDisk is more exposed to NAND, so its drop does not settle Micron's results. Friday's report is a test of confidence in the wider memory trade. Would you wait for Micron's numbers before buying into the broader memory sector?" },
+  { ticker: "ANT", title_cn: "Anthropic解禁日盘中新高，纳指利好透支了？", body_cn: "Anthropic（ANT）美东周二正式收涨4.88%，在分批股份可售窗口开启当天盘中刷新历史高点，股价没有如空头预想的那样立即承压。招股书列明，这一轮最多约3.03亿股符合相应出售条件，其中A类约1.74亿、N类约1.29亿；实际卖出多少仍由持有人决定，N类也不能直接当成同日流通的A类。公司定于12月21日纳入纳指100，多头期待指数调仓需求继续承接，空头认为股价已把潜在被动买盘提前反映。解禁首日走强后，你认为利空出尽了吗，纳指纳入还值得追吗？", title_en: "ANT hits an intraday high on unlock day. Has index entry been priced in?", body_en: "Anthropic (ANT) gained 4.88% in Tuesday's regular US session and reached an intraday record on the day a staged share-eligibility window opened. The stock did not immediately buckle as bears had expected. Its IPO prospectus lists up to roughly 303 million shares under the applicable sale provisions: about 174 million Class A and 129 million Class N. Actual sales depend on holders' decisions, and Class N cannot simply be counted as Class A shares trading the same day. Anthropic is scheduled to enter the Nasdaq-100 on December 21. Bulls hope index rebalancing demand provides further support; bears think the potential buying has already been priced into the shares. Would you wait for the index change before making a call on ANT?" },
+  { ticker: "ORCL", title_cn: "甲骨文财报后涨近10%，巨额投入吓不退买盘？", body_cn: "甲骨文（ORCL）美东周二正式收涨9.86%，这是周一盘后发布财报后的正式交易反应。2027财年第二季总营收约221亿美元、非GAAP每股收益2.04美元，均高于事前预期的约217.4亿美元和1.93美元；云基础设施收入达100亿美元、同比增长146%。这份强劲业绩另一面是季度自由现金流为负244亿美元，数据中心提前交付带来更早的资本支出。公司称已完成200亿美元股债融资，认为至2030财年的投资周期资金已经安排好，但不包括旧债再融资。多头看重合同落地和云收入加速，空头仍担心建设期现金消耗。甲骨文大涨之后，你还会担心这轮扩建的融资成本吗？", title_en: "Oracle jumps nearly 10% after earnings. Are investors overlooking cash burn?", body_en: "Oracle (ORCL) gained 9.86% in Tuesday's regular US session, the first full regular-session reaction to results released after Monday's close. Second-quarter financial year 2027 revenue of about $22.1 billion and non-GAAP earnings per share of $2.04 topped pre-report estimates of about $21.74 billion and $1.93. Cloud infrastructure revenue reached $10 billion, up 146% from a year earlier. The other side of the report was negative quarterly free cash flow of $24.4 billion, as earlier delivery of data-center capacity brought spending forward. Oracle says it completed a $20 billion equity and debt raise and considers funding arranged through its 2030 financial-year investment cycle, excluding refinancing of existing debt. Bulls emphasize signed contracts turning into delivered cloud revenue; bears remain concerned about cash consumption during construction. Would you wait for another cash-flow report before treating the rally as durable?" },
+  { ticker: ".IXIC", title_cn: "PPI降温却见服务涨，美联储还要加几次息？", body_cn: "纳斯达克综合指数（.IXIC）美东周二正式收跌0.87%，同日公布的美国11月生产者物价指数给出一冷一热的信号：整体PPI环比降0.1%、同比涨5.7%，较10月的6.3%放缓，主要受能源价格环比降6.8%影响；服务价格却环比涨0.5%，剔除食品、能源和贸易服务后涨0.4%。美元仍处强势，市场关注通胀回落能否改变后续加息路径。美联储12月预测把2026年末政策利率中位数放在4.1%、2027年末4.6%，相差约两个25基点幅度，并非已确定的会议安排。PPI一冷一热，你觉得美联储明年还会加几次息？", title_en: "Headline PPI falls as services rise. How many Fed hikes remain?", body_en: "The Nasdaq Composite (.IXIC) closed down 0.87% in Tuesday's regular US session. US November producer prices, released that day, offered a mixed signal: headline final-demand PPI fell 0.1% from October and rose 5.7% from a year earlier, down from October's 6.3% annual pace, mainly because energy prices fell 6.8% on the month. Service prices nevertheless rose 0.5%, while prices excluding food, energy and trade services gained 0.4%. The dollar remained firm, keeping attention on how falling inflation might change the path of further hikes. The Fed's December projections show a median policy rate of 4.1% at end-2026 and 4.6% at end-2027, a gap equivalent to about two 25-basis-point moves, not a promised meeting schedule. Would you place more weight on falling energy prices than sticky services inflation when thinking about future hikes?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
