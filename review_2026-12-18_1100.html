@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-18 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-18</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 6</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:16.7%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 6 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "NVDA", title_cn: "英伟达拟留服务器收分成，大涨近12%是逼空？", body_cn: "英伟达（NVDA）美东周四正式收涨11.75%。彭博当日援引知情人士称，公司正向部分美国境外云服务商提出新条款：保留数据中心服务器所有权，按GPU租用收入与云商分成；具体价格和范围仍在磋商，并非全部芯片销售已经改为出租。这样可能扩大英伟达对算力服务收入的分享，也让它承担更多设备投入及闲置风险。另一边，关于Michael Burry平掉看跌期权、买入长期价外看涨期权的报道，被一些交易者视为反弹信号，但他同时称这是应对熊市反弹，并非宣布长期看多。出口管制审查仍可能影响海外部署。新模式尚未落地，你怎么看英伟达这波疑似逼空的反弹？", title_en: "Nvidia surges nearly 12% as server ownership terms emerge. Short squeeze?", body_en: "Nvidia (NVDA) rose 11.75% in Thursday's regular US session. Bloomberg cited people familiar with the matter saying the company is proposing new terms to some cloud providers outside the US: Nvidia would retain ownership of data-center servers and share the revenue generated when customers rent GPUs. Pricing and scope are still being negotiated. The proposal is not a company-wide shift of completed chip sales into rentals. It could let Nvidia participate in ongoing compute-service revenue, while exposing it to more capital spending and idle-equipment risk. Separately, reports say Michael Burry closed bearish options and bought long-dated, out-of-the-money calls. He has also described this as protection against a bear-market rally, not a declaration of long-term conviction. Export-control scrutiny remains relevant to overseas deployments. After the sharp gain, does this proposed model support a lasting Nvidia rebound, or are short-covering flows running ahead of the business?" },
+  { ticker: "MU / SNDK", title_cn: "美光Q2指引超预期却盘后跌，存储周期到顶？", body_cn: "美光（MU）美东周四正式收涨7.24%，闪迪（SNDK）涨4.93%，但两股在美光盘后财报出炉后转弱。美光刚公布的2027财年第一季营收约636.13亿美元，略低于事前市场预期约638.5亿美元；非GAAP每股收益39.93美元，高于约39.39美元预期。公司给出的第二财季营收指引为680亿美元上下15亿美元、非GAAP每股收益43.50美元上下1美元，均高于路透引述的事前市场预期；云存储和核心数据中心业务收入继续增长。苹果新签的长期采购合同预计2028年才开始供货，不能算作下季指引之外的已实现订单。第二财季数字尚未交付，正式盘涨幅也发生在这份业绩公布之前。支持者看AI服务器带动DRAM与高带宽内存，谨慎者担心大涨后需要更高增长才能支撑股价，闪迪的NAND行情亦不能等同美光DRAM实绩。强劲指引换来盘后卖盘，你认为存储这轮景气还在上升阶段吗？", title_en: "Micron guides higher, then slips after hours. Is the memory cycle peaking?", body_en: "Micron (MU) rose 7.24% in Thursday's regular US session and SanDisk (SNDK) gained 4.93%, but both weakened after Micron's post-close results. Micron's just-reported first-quarter financial year 2027 revenue was about $63.613 billion, slightly below the pre-report market estimate of $63.85 billion. Non-GAAP earnings per share of $39.93 exceeded the roughly $39.39 estimate. For the second quarter, management guided to $68 billion of revenue, plus or minus $1.5 billion, and non-GAAP earnings per share of $43.50, plus or minus $1. Both were above the pre-report expectations cited by Reuters. Cloud memory and core data-center revenue continued growing. Apple's newly signed long-term purchase contract is expected to start supplying in 2028, not as delivered orders in addition to next quarter's guidance. The second-quarter numbers are a forecast, not delivered revenue, while the regular-session gains preceded the earnings release. Bulls see AI servers supporting DRAM and high-bandwidth memory; cautious investors think elevated share prices require still faster growth. SanDisk's NAND business cannot be treated as Micron's DRAM results. Does the after-hours selloff make you question whether the memory upcycle has further to run?" },
+  { ticker: "ANT", title_cn: "Anthropic解禁后三连涨，纳指利好还没兑现？", body_cn: "Anthropic（ANT）美东周四正式收涨4.64%，继周二、周三上涨后，解禁窗口开启以来第三个交易日继续走强，当天收盘与盘中高点再次刷新纪录。公司最终招股书写明，12月15日起最多约3.03亿股符合相应可售安排，包括A类1.74亿股和N类1.29亿股；这些是上限，不等于实际卖出或全部直接流通的A类股。下周一12月21日纳入纳指100，多头期待指数调整带来后续需求，空头则认为连涨已提前反映被动买盘，而新增可售股份的实际供给仍要看股东交易。解禁未压住股价后，你觉得纳指纳入还能带来新一波买盘吗？", title_en: "ANT rises for a third day after the unlock. Has index inclusion been priced in?", body_en: "Anthropic (ANT) rose 4.64% in Thursday's regular US session, its third straight gaining session since the share-eligibility window opened. Both its closing price and intraday high set new records. The final IPO prospectus says that from December 15, up to roughly 303 million shares qualify under the relevant sale arrangements: 174 million Class A and 129 million Class N. That is an upper limit, not actual sales, and the Class N portion is not simply the same as freely tradable Class A shares. Anthropic joins the Nasdaq-100 on Monday, December 21. Bulls expect additional demand when index holdings adjust; bears think the three-day rally has already reflected potential passive buying. The amount holders actually sell remains unknown. After the unlock failed to restrain the shares, would you treat index entry as the next catalyst or as good news already priced in?" },
+  { ticker: "QQQ", title_cn: "纳指100涨逾4%，美光盘后转跌会泼冷水？", body_cn: "纳指100ETF（QQQ）美东周四正式收涨4.45%，英伟达（NVDA）涨11.75%、AMD涨11.60%，前几日承压的AI芯片股带动大盘反弹。两只芯片龙头同日大涨，但原因不宜归为单一公告：英伟达的新分成条款仍是提案，AMD也没有对应的新财报。收市后美光虽然上调下季营收及利润展望，盘后交易却转弱，表明资金对高增长的要求并未降低。看多的人认为芯片需求与收入展望支撑这一轮修复，看空的人担心强势股价已把未来增长提前计入。今晚美股再开盘，科技股能守住这轮反弹吗？", title_en: "QQQ jumps 4.45% before Micron's post-close slide. Can tech hold the gain?", body_en: "The Nasdaq-100 ETF (QQQ) rose 4.45% in Thursday's regular US session. Nvidia (NVDA) climbed 11.75% and AMD gained 11.60%, pulling AI chip shares and the broader market higher after several pressured sessions. The two chip leaders rose together, but their moves should not be assigned to a single company announcement: Nvidia's proposed revenue-sharing terms are still under negotiation, and AMD did not report new earnings. After the close, Micron weakened despite guiding to higher revenue and profit next quarter, showing that investors' bar for growth remains high. Bulls see demand and earnings outlooks supporting a recovery; bears think strong prices already discount future gains. When US trading resumes tonight in Beijing, can tech absorb the post-earnings selling and build on the rally?" },
+  { ticker: "SPCX / AVGO", title_cn: "马斯克否认SpaceX自研芯片报道，博通概念还香吗？", body_cn: "SpaceX（SPCX）美东周四正式收涨3.53%，博通（AVGO）涨7.87%；两股前一日因一则自研AI芯片报道受到关注。路透此前援引知情人士称SpaceX与博通开发专用芯片，可能在2028年前后量产；SpaceX首席执行官马斯克随后在社交平台回复这则报道“不属实”，但没有解释否认的是合作方、时间表还是整个计划。对市值约2万亿美元的SpaceX来说，降低算力采购成本值得讨论，博通也有定制芯片业务基础；不过目前没有两家公司共同确认的订单金额或产品进度。周四的涨幅不能证明那则合作报道为真。公司否认之后，你还会把SpaceX—博通自研芯片当成投资逻辑吗？", title_en: "Musk denies the SpaceX-Broadcom chip report. Does the thesis survive?", body_en: "SpaceX (SPCX) rose 3.53% in Thursday's regular US session and Broadcom (AVGO) gained 7.87%. The two stocks had drawn attention after a report the previous day about a purported in-house AI-chip project. Reuters had cited people familiar with the matter saying SpaceX was working with Broadcom on a dedicated chip, potentially targeting production around 2028. SpaceX CEO Elon Musk then replied on social media that the report was not true, without explaining which part he disputed. For SpaceX, valued at about $2 trillion, lower compute procurement costs would matter; Broadcom has an established custom-chip business. Yet neither company has jointly confirmed an order value or product timetable. Thursday's share-price gains do not establish the reported partnership as fact. After Musk's denial, would you still use a SpaceX-Broadcom chip project as an investment thesis?" },
+  { ticker: "AMD", title_cn: "AMD涨逾11%，对华芯片出口预期能兑现？", body_cn: "AMD美东周四正式收涨11.60%，与英伟达同列芯片股大幅反弹的前排，但它没有公布新的产品订单或财报。新华社12月16日转述中美领导人会谈，称美国愿向中国出口更多芯片，市场据此提高了对芯片厂商扩大销售的期待。对AMD而言，真正能否交付仍取决于美国具体出口许可、可销售的产品型号以及客户采购；截至发稿，尚无针对AMD的新许可落地公告。看多的人押注政策窗口扩大销售范围，谨慎者担心股价先跑到规则前面，后续审查仍可能限制高端产品。AMD这波上涨有机会兑现成真实出口收入吗？", title_en: "AMD jumps over 11%. Can China chip-export hopes become sales?", body_en: "AMD rose 11.60% in Thursday's regular US session, joining Nvidia in a sharp chip-stock rebound without announcing new product orders or earnings. On December 16, Chinese state news agency Xinhua's account of talks between US and Chinese leaders said the United States was willing to export more chips to China. Investors took this as a possible opening for chipmakers. Whether AMD can actually ship more depends on specific US export licenses, the products approved and customer purchases. No new AMD-specific license had been announced as of publication. Bulls expect wider access to the market; cautious investors worry that the share price is moving ahead of any rule change and high-end products may remain restricted. Would you wait for license details before treating AMD's rally as the start of additional revenue?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
