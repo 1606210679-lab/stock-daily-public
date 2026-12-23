@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-23 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-23</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 5</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:20.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 5 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "NVDA", title_cn: "标普下调评级，英伟达护城河还稳吗？", body_cn: "英伟达（NVDA）美东周二正式收跌4.60%。标普全球评级同日将其长期发行人信用评级从AA下调至AA-，展望定为负面，但维持短期评级A-1+；机构指出内部控制、管理监督和持续调查带来治理风险，同时认为公司财务实力仍强。此前众议院通过的出口管制法案尚未成为法律，客户自研芯片对英伟达软硬件优势的挑战也需要具体产品和订单检验，不能把不同风险都归为评级决定。昨天市场还在讨论新租金分成模式，今天信用评级又承压；你觉得英伟达的产品优势足以撑住这轮回调吗？", title_en: "S&P Cuts Nvidia's Rating: Is Its Moat Still Intact?", body_en: "Nvidia (NVDA) fell 4.60% in Tuesday's regular U.S. session. S&P Global Ratings lowered its long-term issuer credit rating from AA to AA- the same day and assigned a negative outlook, while affirming the A-1+ short-term rating. The agency cited governance risks from internal controls, management oversight and ongoing investigations, but still described Nvidia's financial position as strong. The export-control bill passed earlier by the House of Representatives is not yet law. Competition from customers' in-house chips also needs to be judged by actual products and orders; these distinct risks should not all be presented as the rating agency's decision. Investors were discussing a proposed rental-revenue-sharing model yesterday; now the credit rating is under pressure. Do you think Nvidia's product advantage is enough to support the shares through this pullback?" },
+  { ticker: "ANT", title_cn: "Anthropic连跌两日，新模型能扭转跌势吗？", body_cn: "Anthropic（ANT）美东周二正式收跌7.17%，前一交易日也收跌。周一推出的Opus 5.6和Sonnet 5.6各自维持上一代定价，纳指100成分资格也已生效，但两项利好未能阻止连续回调。模型能力进步可能吸引更多付费使用；另一边，围绕部分大模型预训练研究限制的DeClaude争议，让一些开发者担忧产品边界。公司说明受限请求在多数情况下可转向早期模型，尚不能把社区争议直接算成流失的客户或当作股价下跌的唯一原因。新模型落地后股价继续走弱，你相信Opus 5.6能扭转这波跌势吗？", title_en: "Anthropic Falls for a Second Day: Can New Models Reverse the Slide?", body_en: "Anthropic (ANT) fell 7.17% in Tuesday's regular U.S. session after another decline the previous trading day. Opus 5.6 and Sonnet 5.6, launched Monday, each retain their predecessor's pricing, and the company's Nasdaq-100 inclusion has taken effect. Neither development stopped the two-day decline. More capable models could bring in paying usage, while the DeClaude debate over restrictions on some large-language-model pretraining research has left some developers concerned about product boundaries. The company says restricted requests can in most cases be redirected to earlier models. Community criticism cannot simply be counted as lost customers or assumed to be the sole cause of the share decline. With the models released and shares still sliding, do you believe Opus 5.6 can turn the trend around?" },
+  { ticker: "QQQ", title_cn: "纳指回落遇今晚PCE，圣诞行情还能追吗？", body_cn: "纳指100ETF（QQQ）美东周二正式收跌1.30%，英伟达跌4.60%、Anthropic跌7.17%，芯片和AI龙头承压。美国谘商会同日公布的12月消费者信心指数从11月修订后的102.4降至92.2，就业与商业环境评价转弱；这是已公布的调查，并非今晚的通胀结果。美国经济分析局定于美东周三12月23日早上公布11月个人收入和支出及PCE物价指数，北京时间今晚见结果。年末季节性资金仍可能托住行情，但消费转弱与通胀数据将重新影响市场对美联储政策的判断。你觉得今晚PCE之后，圣诞行情还能走下去吗？", title_en: "Nasdaq-100 Slips Before PCE: Can the Santa Rally Survive?", body_en: "The Nasdaq-100 ETF (QQQ) fell 1.30% in Tuesday's regular U.S. session, while Nvidia dropped 4.60% and Anthropic lost 7.17%. Chip and AI leaders came under pressure. The Conference Board's December consumer-confidence index fell to 92.2 from a revised 102.4 in November, with assessments of employment and business conditions weakening. That survey is already out; it is not tonight's inflation release. The Bureau of Economic Analysis is scheduled to publish November personal income and spending, including the PCE price index, on Wednesday morning, December 23 U.S. Eastern time, with results due tonight in Beijing. Seasonal year-end flows could still support the market, but weaker consumer confidence and inflation data may reshape expectations for Federal Reserve policy. Can the Santa rally keep going after tonight's PCE release?" },
+  { ticker: "0100.HK / 89988.HK", title_cn: "M4适配国产芯片，押模型还是算力链？", body_cn: "MiniMax在12月4日的M4技术报告中把国产芯片适配放到模型架构设计里：公司称已在华为昇腾950DT和平头哥真武M890超节点部署，试图降低高吞吐量推理对昂贵算力的依赖。公司也说，更多模型权重仍须完成安全评估后继续开放，不能把计划中的开放写成已经全部完成。对港股MiniMax-W（0100.HK）来说，关键是性能能否转成持续付费调用；阿里巴巴-WR（89988.HK）所关联的平头哥芯片则要看实际部署和供货规模，不能从一次适配直接推算收入。国产模型和国产算力出现协同，你会优先关注哪个环节的兑现？", title_en: "MiniMax M4 Runs on Chinese Chips: Bet on Models or Compute?", body_en: "In a December 4 technical report, MiniMax placed domestic-chip deployment at the center of its M4 model design. The company says M4 has been deployed on Huawei's Ascend 950DT and T-Head's Zhenwu M890 SuperNode, aiming to reduce reliance on expensive compute for high-throughput inference. It also says additional model weights will continue to be released after safety reviews; planned releases should not be described as already complete. For Hong Kong-listed MiniMax-W (0100.HK), the question is whether performance becomes recurring paid usage. T-Head chips associated with Alibaba-WR (89988.HK) still need meaningful deployment and supply volumes; one compatibility claim does not establish revenue for the listed group. With the model and local compute working together, where would you focus first for commercial traction?" },
+  { ticker: "HACK / BUG / CIBR / PANW", title_cn: "网络安全ETF创新高，选一篮子还是龙头？", body_cn: "美国网络安全ETF HACK、BUG和CIBR在美东本周一盘中都创下历史新高，周二则回落。AI应用扩张令数据与身份保护需求受到关注，但行业空间扩大不等于每家公司都能把预算变成利润：ETF把仓位分散到多家安全公司，也会混入增长和估值并不一致的企业；单押Palo Alto Networks（PANW）可能更直接受益于其平台业务，却也承担公司自身执行和估值风险。三只基金此前冲高却没有把涨势延续到周二；如果继续看好网络安全，你会怎么在行业ETF和PANW之间取舍？", title_en: "Cybersecurity ETFs Hit Records: A Basket or a Single Leader?", body_en: "U.S. cybersecurity ETFs HACK, BUG and CIBR each reached an all-time intraday high on Monday this week before retreating Tuesday. Wider AI use draws attention to data and identity protection, but a larger market does not mean every security company can turn spending into profits. An ETF spreads exposure across several companies, including businesses with very different growth rates and valuations. A position focused on Palo Alto Networks (PANW) is more directly exposed to its platform business, but also concentrates execution and valuation risk in one company. All three funds failed to extend Monday's high into Tuesday. If you remain positive on cybersecurity after the pullback, how would you choose between a sector ETF and a name such as PANW?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
