@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-25 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-25</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 5</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:20.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 5 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "NVDA", title_cn: "特朗普称将签芯片法案，英伟达还能追吗？", body_cn: "英伟达（NVDA）美东周四圣诞前夕提前收市的正式盘上涨0.72%。收市后，美联社报道美国总统特朗普表示会签署芯片出口管制法案、不会否决，同时也认为法案可能引出不少问题；这与此前的观望态度不同，但国会通过的文本尚未等于签署生效。看好英伟达的人认为方向明确有助市场重新衡量海外订单，谨慎者担心具体执行时的最终用途审查仍会限制部分部署。所谓SpaceX大额采购英伟达芯片仍是媒体所称的计划，并无双方确认的正式订单，不宜把它直接计入收入。法案结果与实际执行还没完全落地，你会现在追英伟达，还是等签署后再判断？", title_en: "Trump Says He'll Sign the Chip Bill: Is Nvidia Worth Chasing?", body_en: "Nvidia (NVDA) closed up 0.72% in Thursday's shortened Christmas Eve regular U.S. session. After the early close, the Associated Press reported that U.S. President Donald Trump said he would sign the chip-export-control bill rather than veto it, while warning it could cause problems. That is a shift from his earlier wait-and-see stance, but a bill passed by Congress is not yet a signed law. Nvidia bulls expect clarity to help investors reassess overseas demand; cautious traders worry end-use reviews in the eventual rules could still constrain some deployments. A reported plan for SpaceX to buy large amounts of Nvidia chips is not an order confirmed by both companies and should not be counted as realized revenue. Will a presidential signature materially change Nvidia's overseas-sales outlook?" },
+  { ticker: "ANT", title_cn: "Anthropic收盘创新高，扫书风波挡不住？", body_cn: "Anthropic（ANT）美东周四提前收市的正式盘上涨2.71%，收盘价157.05美元，超过上周五的155.07美元，终于把此前的“能否创新高”变成了实际新高。围绕训练语料的旧案再受关注：2025年美国法院裁定曾分别讨论公司购买实体书破坏性扫描与使用盗版书库，合法购买的数字化处理和盗版来源并非同一种版权情形；近期关于跨境大批购书的报道，仍须与已证实的法院事实分开。Opus与Sonnet 5.6的产品进展给看多者理由，但数据来源争议及DeClaude限制仍让部分开发者谨慎。股价已经突破前高，你认为这轮涨势能持续吗？", title_en: "Anthropic Hits a New Closing High: Does the Book-Scanning Debate Matter?", body_en: "Anthropic (ANT) rose 2.71% in Thursday's shortened regular U.S. session. Its $157.05 close topped last Friday's $155.07, turning the earlier question of whether it could set a record into an actual new closing high. An older dispute over training data is again attracting attention: a 2025 U.S. court ruling discussed the company's destructive scanning of purchased print books separately from its use of pirated-book libraries. Digitizing lawfully purchased copies and sourcing books from pirate libraries are different copyright questions. Recent reports about large-scale cross-border book purchases should likewise be kept distinct from established court findings. The Opus and Sonnet 5.6 launches give bulls a product case, while data-provenance disputes and DeClaude restrictions still make some developers cautious. With the previous closing high now cleared, can Anthropic's rally continue?" },
+  { ticker: "SPCX", title_cn: "软银签约星链V2，SpaceX估值还能上台阶？", body_cn: "SpaceX（SPCX）美东周四提前收市的正式盘上涨0.15%。软银日本同日宣布与SpaceX签署使用Starlink Mobile V2卫星服务的协议，计划在V2于日本启动商用后提供高速数据通信，再逐步支持语音；收费和具体启动日期尚未确定。星舰双级回收是本周已落地的技术进展，这份协议则把讨论推向手机直连卫星的用户服务，但还不是V2收入已经确认。SpaceX市值约在2万亿美元量级，支持者看全球移动网络的扩张空间，谨慎者要看卫星部署、运营成本及实际付费规模。你觉得软银合作能为SpaceX的高估值找到新支撑吗？", title_en: "SoftBank Signs for Starlink Mobile V2: Can SpaceX Justify a Higher Valuation?", body_en: "SpaceX (SPCX) closed up 0.15% in Thursday's shortened regular U.S. session. SoftBank in Japan announced the same day that it had signed an agreement with SpaceX to use Starlink Mobile V2 satellite services. It plans to provide high-speed data once V2 begins commercial operations in Japan, with voice support to follow; pricing and a specific launch date remain undecided. Starship's recovery of both stages was this week's completed technical milestone. The agreement shifts attention to consumer satellite-to-phone services, but does not mean V2 revenue has already been recognized. With SpaceX valued at roughly $2 trillion, optimists see global mobile-network potential, while skeptics want to see satellite rollout, operating costs and paying users. Does the SoftBank deal offer new support for SpaceX's high valuation?" },
+  { ticker: ".SPX", title_cn: "标普圣诞前夕再涨，节后行情能接力吗？", body_cn: "标普500指数（.SPX）美东周四提前收市的正式盘上涨0.71%，把周三11月PCE公布后的反弹带进圣诞假期；但周四只交易到美东下午1点，周五12月25日休市，不存在“周五美股收盘”的新行情。11月核心PCE同比3.4%、整体同比3.8%，月度核心环比0.2%，说明年末资金愿意买入，却还要面对通胀没有完全降温的现实。节前缩短交易时段下的上涨，不能直接保证下周成交恢复后仍有同样买盘；如果后续加息预期升温，市场还会重估科技股估值。你认为这波圣诞行情能延续到节后吗？", title_en: "S&P 500 Rises Again on Christmas Eve: Can the Rally Resume Next Week?", body_en: "The S&P 500 (.SPX) rose 0.71% in Thursday's shortened regular U.S. session, carrying Wednesday's rebound after the November PCE release into the Christmas break. Trading ended at 1 p.m. Eastern on Thursday, and U.S. stock markets are closed Friday, December 25; there is no fresh Friday closing move. November core PCE inflation was 3.4% year over year and headline PCE was 3.8%, with a 0.2% monthly core increase. Year-end buyers remained active, but inflation has not fully cooled. A rise in a short pre-holiday session cannot guarantee comparable demand when full trading resumes next week; firmer expectations of a future rate hike could also prompt investors to reassess technology valuations. Can this Santa rally carry over after the holiday?" },
+  { ticker: "MSTR", title_cn: "Strategy节前涨逾7%，比特币反弹还能带动它吗？", body_cn: "Strategy（MSTR）美东周四提前收市的正式盘上涨7.31%，与比特币反弹同向，但股价不能仅用当日币价解释。本周一公司曾宣布新增购入1,500枚比特币，并回购约3.28亿美元的STRC优先股；这些是此前公布的资金动作，不是周四突然披露的新交易。看多者把它视作参与比特币上涨的股票选择，谨慎者则担心持续买币、优先股融资与股价溢价让它在币价回落时承受更大压力。今天美国股市圣诞休市，下一次正式交易要等节后；你觉得这轮比特币反弹足以支撑Strategy的涨势吗？", title_en: "Strategy Jumps More Than 7%: Can Bitcoin Keep Lifting the Stock?", body_en: "Strategy (MSTR) rose 7.31% in Thursday's shortened regular U.S. session alongside a Bitcoin rebound, although that day's coin price alone does not explain every move in the stock. On Monday, the company had announced the acquisition of 1,500 additional Bitcoin and a roughly $328 million repurchase of STRC preferred shares. Those funding moves were disclosed earlier in the week, not suddenly on Thursday. Bulls see the stock as a way to participate in Bitcoin upside; cautious investors worry that repeated coin purchases, preferred-share financing and the share-price premium could amplify pressure if Bitcoin retreats. U.S. markets are closed for Christmas today, so the next regular session is after the holiday. Is the Bitcoin rebound enough to sustain Strategy's rise?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
