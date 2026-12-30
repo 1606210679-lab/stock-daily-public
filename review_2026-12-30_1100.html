@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics Review — 2026-12-30 AM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    background: #0f1117; color: #e2e8f0;
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .container { width: 100%; max-width: 780px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .date-label { font-size: 13px; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; }
+  .session-badge { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-top: 5px; }
+  .progress-text { font-size: 28px; font-weight: 700; color: #f1f5f9; text-align: right; }
+  .progress-sub { font-size: 12px; color: #475569; text-align: right; margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-bar-wrap { height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* Card */
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .ticker-tag { display: inline-block; background: #0f172a; border: 1px solid #334155; color: #94a3b8; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.08em; margin-bottom: 20px; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: #1e3a8a;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .section-label.cn { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .section-label.en { color: #60a5fa; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.3); }
+
+  /* Field */
+  .field-block { margin-bottom: 16px; }
+  .field-label { font-size: 11px; font-weight: 600; color: #475569; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* Content boxes */
+  .field-content {
+    font-size: 14px; line-height: 1.65; word-break: break-word;
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 9px;
+  }
+  .field-content.cn-content {
+    color: #fcd34d; background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .field-content.en-content {
+    color: #e2e8f0; background: #0f172a;
+    border: 1px solid #334155;
+  }
+  .field-content.body-cn { font-size: 13px; color: #fbbf24; }
+  .field-content.body-en { font-size: 13px; color: #cbd5e1; }
+
+  /* Buttons */
+  .copy-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; margin-bottom: 4px; }
+  .copy-title-cn-btn { background: rgba(217,119,6,0.8); color: #fff; }
+  .copy-title-cn-btn:hover { background: #d97706; }
+  .copy-title-en-btn { background: #1d4ed8; color: #fff; }
+  .copy-title-en-btn:hover { background: #2563eb; }
+  .copy-body-cn-btn  { background: rgba(180,83,9,0.8); color: #fff; }
+  .copy-body-cn-btn:hover  { background: #b45309; }
+  .copy-body-en-btn  { background: #0f766e; color: #fff; }
+  .copy-body-en-btn:hover  { background: #0d9488; }
+  .copy-btn.copied { background: #166534 !important; color: #bbf7d0 !important; }
+
+  /* Hint */
+  .hint { font-size: 12px; color: #334155; text-align: center; margin-bottom: 14px; }
+  .hint kbd { background: #1e293b; border: 1px solid #334155; border-radius: 4px; padding: 1px 6px; font-size: 11px; color: #64748b; }
+
+  /* Nav */
+  .nav { display: flex; gap: 12px; }
+  .nav-btn { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+  .nav-btn:hover:not(:disabled) { background: #334155; color: #e2e8f0; border-color: #475569; }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  /* Done */
+  .done-banner { display: none; text-align: center; padding: 28px; background: #14532d; border: 1px solid #166534; border-radius: 16px; color: #bbf7d0; font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+  .done-sub { font-size: 13px; opacity: 0.8; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div>
+      <div class="date-label">2026-12-30</div>
+      <div class="session-badge">AM</div>
+    </div>
+    <div>
+      <div class="progress-text" id="progressText">1 / 4</div>
+      <div class="progress-sub">topics</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:25.0%"></div>
+  </div>
+
+  <div id="doneBanner" class="done-banner">
+    ✅ All done! 4 topics uploaded
+    <span class="done-sub">记得运行 python3 learn_from_edits.py 记录本次偏好</span>
+  </div>
+
+  <div id="card" class="card" >
+    <div class="ticker-tag" id="tickerTag"></div>
+
+    <!-- ── 中文区块 ── -->
+    <div class="section-divider"><span class="section-label cn">中文</span></div>
+
+    <div class="field-block">
+      <div class="field-label">标题</div>
+      <div class="field-content cn-content" id="titleCn"></div>
+      <button class="copy-btn copy-title-cn-btn" onclick="copyField('title_cn')">复制标题（中文）</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">正文</div>
+      <div class="field-content cn-content body-cn" id="bodyCn"></div>
+      <button class="copy-btn copy-body-cn-btn" onclick="copyField('body_cn')">复制正文（中文）</button>
+    </div>
+
+    <!-- ── 英文区块 ── -->
+    <div class="section-divider"><span class="section-label en">English</span></div>
+
+    <div class="field-block">
+      <div class="field-label">Title</div>
+      <div class="field-content en-content" id="titleEn"></div>
+      <button class="copy-btn copy-title-en-btn" onclick="copyField('title_en')">Copy Title (EN)</button>
+    </div>
+
+    <div class="field-block">
+      <div class="field-label">Body</div>
+      <div class="field-content en-content body-en" id="bodyEn"></div>
+      <button class="copy-btn copy-body-en-btn" onclick="copyField('body_en')">Copy Body (EN)</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>←</kbd> <kbd>→</kbd> navigate &nbsp;|&nbsp;
+    <kbd>1</kbd> 复制标题(中) &nbsp;|&nbsp;
+    <kbd>2</kbd> 复制正文(中) &nbsp;|&nbsp;
+    <kbd>T</kbd> Copy Title(EN) &nbsp;|&nbsp;
+    <kbd>B</kbd> Copy Body(EN)
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="navigate(1)" >Next →</button>
+  </div>
+
+</div>
+<script>
+const topics = [
+  { ticker: "MU / SNDK / SKHY", title_cn: "NAND明季或降价，存储股还能稳住吗？", body_cn: "美光（MU）美东周二正式收跌4.54%，闪迪（SNDK）跌1.35%，SK海力士（SKHY）跌3.42%，存储链再度承压。TrendForce周二预计，2027年第一季整体NAND Flash合同价格可能环比下跌3%至8%，而传统DRAM合同价格仍有望上涨3%至8%；这是不同产品的下季预测，不是已经实现的现货报价。闪迪更直接面对NAND价格压力，美光同时经营DRAM与NAND，不能只拿一项预测给整家公司定价。另一边，SK海力士此前宣布开始量产HBM4E，高带宽内存需求是支撑因素，但量产消息也不保证本季利润立即兑现。NAND转弱而DRAM仍有涨价空间，你更看好哪一段存储链的后续表现？", title_en: "NAND Prices May Fall Next Quarter: Can Memory Stocks Hold Up?", body_en: "Micron (MU) closed down 4.54% in Tuesday's regular U.S. session, SanDisk (SNDK) fell 1.35%, and SK Hynix (SKHY) lost 3.42% as memory shares came under pressure again. TrendForce forecast Tuesday that overall NAND Flash contract prices could decline 3% to 8% quarter on quarter in the first quarter of 2027, whereas conventional DRAM contract prices could still rise 3% to 8%. These are forecasts for different products next quarter, not realized spot prices. SanDisk is more directly exposed to NAND pricing, while Micron operates in both DRAM and NAND; a single forecast cannot be applied to the entire company. Separately, SK Hynix had announced the start of HBM4E mass production. Demand for high-bandwidth memory is a support, but production does not guarantee an immediate boost to this quarter's profit. With NAND weakening and conventional DRAM still expected to gain, which part of the memory chain looks stronger to you?" },
+  { ticker: "QQQ", title_cn: "美联储纪要即将公布，纳指还会承压吗？", body_cn: "纳指100ETF（QQQ）美东周二正式收跌0.58%，美光等芯片股回落，市场等待美联储12月会议纪要。12月9日的决议已经把联邦基金利率目标区间上调25个基点至4%—4.25%；这次待公布的是12月8日至9日会议内部讨论，而不是新的利率决定。按美联储日程，纪要美东周三12月30日14时发布，即北京时间12月31日凌晨3时。投资者将从中判断官员对通胀、就业和下一步利率的分歧，但纪要内容尚未出炉，不能预写为已经决定1月继续加息。你觉得这份纪要会给纳指年底反弹带来支撑吗？", title_en: "Fed Minutes Are Due: More Pressure on the Nasdaq-100?", body_en: "The Nasdaq-100 ETF (QQQ) closed down 0.58% in Tuesday's regular U.S. session as Micron and other chip stocks retreated and markets awaited the Federal Reserve's December meeting minutes. The December 9 decision had already raised the federal funds target range by 25 basis points to 4% to 4.25%. The upcoming release covers discussions at the December 8 to 9 meeting, not a new rate decision. The Fed is scheduled to publish the minutes at 2 p.m. U.S. Eastern time on Wednesday, December 30, or 3 a.m. Beijing time on December 31. Investors will look for officials' differences over inflation, employment and the next rate move. The minutes are not out yet, so January's policy decision cannot be treated as already settled. Could these minutes support a year-end rebound in the Nasdaq-100?" },
+  { ticker: "IONQ", title_cn: "IonQ将纳入标普中盘400，涨逾8%还能追？", body_cn: "IonQ（IONQ）美东周二正式收涨8.39%。标普道琼斯指数公司已宣布，IONQ将在2027年1月4日开市时取代Equitable Holdings，成为标普中盘400指数成分股；周二这根涨幅发生在正式纳入之前。指数调整可能让跟踪基金重新配置，但并不保证某个固定金额在生效日才一次性买入，一部分资金也可能已经提前交易。看多者认为纳入中盘指数会扩大机构关注，谨慎者担心股价抢跑后利好兑现；公司量子计算业务的收入进展仍需要另看。涨逾8%之后，你觉得IONQ的指数利好还有多少上涨空间？", title_en: "IonQ Enters the S&P MidCap 400: Chase an 8% Jump?", body_en: "IonQ (IONQ) closed up 8.39% in Tuesday's regular U.S. session. S&P Dow Jones Indices has announced that IONQ will replace Equitable Holdings in the S&P MidCap 400 effective when U.S. trading opens on January 4, 2027. Tuesday's gain came before the actual index inclusion. The change may prompt tracking funds to rebalance, but it does not guarantee a fixed amount of buying all at once on the effective date; some investors may already have traded ahead. Bulls see broader institutional attention from joining the midcap index, while cautious traders worry that an early rally will price in the catalyst. Progress in revenue from IonQ's quantum-computing business remains a separate question. After an 8% advance, how much upside do you see left from the index news?" },
+  { ticker: "GOOG", title_cn: "Gemini测试环境代码外流，谷歌AI优势受冲击？", body_cn: "Alphabet旗下谷歌（GOOG）美东周二正式收跌1.40%；公司当天早上披露，12月24日至25日独立的Gemini云测试环境遭到入侵，攻击者利用与员工凭据有关的漏洞，获取了两款已公开模型Gemini 4 Hydrogen与Gemini 4 Carbon部分版本的代码副本。谷歌称已阻断访问，尚未发现客户、用户或训练数据遭未授权读取，也未见未发布新一代模型被访问；产品运行正常，调查仍在继续。已确认的代码外流给技术防护敲响警钟，但不能把它写成客户资料和全部模型泄漏，更不能仅凭当日股价证明全部跌幅由此造成。你认为这次事件会动摇谷歌在AI模型上的优势吗？", title_en: "Gemini Test Code Exfiltrated: Is Google's AI Edge at Risk?", body_en: "Google parent Alphabet (GOOG) closed down 1.40% in Tuesday's regular U.S. session. Earlier that morning, Google disclosed an intrusion on December 24 and 25 into a standalone cloud testing environment for Gemini. An attacker exploited a vulnerability involving an employee credential and obtained code copies from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and has seen no sign of unauthorized access to customer, user or training data, or to its unreleased next-generation models. Its products are operating normally and the investigation continues. The confirmed code loss raises a model-security question, but it is not evidence that all models and customer records were leaked. Nor does the stock's move alone establish that this one event caused the entire decline. Could this breach weaken Google's advantage in AI models?" },
+];
+let current = 0;
+
+function render() {
+  if (!topics.length) return;
+  const t = topics[current];
+  document.getElementById('tickerTag').textContent = t.ticker || 'TOPIC';
+  document.getElementById('titleCn').textContent   = t.title_cn;
+  document.getElementById('bodyCn').textContent    = t.body_cn;
+  document.getElementById('titleEn').textContent   = t.title_en;
+  document.getElementById('bodyEn').textContent    = t.body_en;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + topics.length;
+  document.getElementById('progressBar').style.width  = ((current+1)/topics.length*100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === topics.length - 1;
+  document.getElementById('doneBanner').style.display = 'none';
+  document.getElementById('card').style.display = '';
+  resetBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < topics.length) { current = next; render(); }
+  else if (dir === 1 && current === topics.length - 1) {
+    document.getElementById('doneBanner').style.display = 'block';
+    document.getElementById('card').style.display = 'none';
+  }
+}
+
+function resetBtns() {
+  [
+    ['.copy-title-cn-btn', '复制标题（中文）'],
+    ['.copy-body-cn-btn',  '复制正文（中文）'],
+    ['.copy-title-en-btn', 'Copy Title (EN)'],
+    ['.copy-body-en-btn',  'Copy Body (EN)'],
+  ].forEach(([sel, label]) => {
+    const btn = document.querySelector(sel);
+    if (btn) { btn.textContent = label; btn.classList.remove('copied'); }
+  });
+}
+
+function copyField(field) {
+  const text = topics[current][field];
+  const labelMap = {
+    title_cn: '复制标题（中文）',
+    body_cn:  '复制正文（中文）',
+    title_en: 'Copy Title (EN)',
+    body_en:  'Copy Body (EN)',
+  };
+  const selMap = {
+    title_cn: '.copy-title-cn-btn',
+    body_cn:  '.copy-body-cn-btn',
+    title_en: '.copy-title-en-btn',
+    body_en:  '.copy-body-en-btn',
+  };
+  const btn = document.querySelector(selMap[field]);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = labelMap[field];
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')           navigate(-1);
+  if (e.key === 'ArrowRight')          navigate(1);
+  if (e.key === '1')                   copyField('title_cn');
+  if (e.key === '2')                   copyField('body_cn');
+  if (e.key.toLowerCase() === 't')     copyField('title_en');
+  if (e.key.toLowerCase() === 'b')     copyField('body_en');
+});
+
+render();
+</script>
+</body>
+</html>
